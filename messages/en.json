@@ -1,0 +1,17 @@
+{
+  "Metadata": {
+    "title": "Anush | Frontend Engineer",
+    "description": "Personal portfolio of a Frontend Engineer."
+  },
+  "HomePage": {
+    "title": "Building digital experiences with intention.",
+    "description": "Frontend Engineer focused on UI Engineering and Design Systems."
+  },
+  "About": {
+    "label": "02 / ABOUT",
+    "title": "More than just writing code.",
+    "paragraph1": "I'm a Frontend Engineer passionate about building intuitive, accessible and visually refined digital experiences.",
+    "paragraph2": "My work focuses on translating complex requirements into scalable UI architectures, reusable components and consistent design systems.",
+    "paragraph3": "I enjoy working at the intersection of engineering and design — where thoughtful implementation meets meaningful user experience."
+  }
+}
