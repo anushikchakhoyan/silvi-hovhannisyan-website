@@ -42,7 +42,7 @@ export function About({
   titleEnd = "character.",
   description = "We create bespoke art prints and fine canvas works tailored to real interiors. Every proportion, edge, and tone is calibrated so your walls feel intentional rather than crowded.",
   deliveryNote = "Free protective packing and delivery included.",
-  previewImageSrc = "/images/about-preview.jpg",
+  previewImageSrc = "/images/about-preview.avif",
   previewImageAlt = "Framed canvas preview in a warm sunlit room",
   previewCaption = "Studio Preview · Archival Cotton Canvas",
   ctaLabel = "Explore Canvas Sizes",
