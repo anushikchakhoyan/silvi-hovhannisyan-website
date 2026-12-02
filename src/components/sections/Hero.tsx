@@ -1,48 +1,44 @@
-import Link from "next/link";
+import Image from "next/image";
 
-export default function Hero() {
+type HeroProps = {
+  title?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
+
+export function Hero({
+  title = "BESPOKE ART",
+  imageSrc = "/images/hero-cover.avif",
+  imageAlt = "Framed canvas artworks arranged on a gallery wall",
+}: HeroProps) {
   return (
     <section
-      id="home"
-      className="mx-auto flex min-h-[85vh] max-w-[1280px] flex-col justify-center px-6 py-24"
+      aria-label="Hero"
+      className="relative w-full min-h-[calc(100svh-var(--header-height))] overflow-hidden bg-[var(--page-foreground)]"
     >
-      <p className="mb-8 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-        Frontend Engineer · UI Architect
-      </p>
+      <div className="relative min-h-[calc(100svh-var(--header-height))] w-full">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-      <h1 className="max-w-5xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-        Building digital experiences with intention.
-      </h1>
-
-      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-        I'm Anush — a Frontend Engineer focused on UI Engineering,
-        design systems and accessible interfaces.
-      </p>
-
-      <div className="mt-12 flex flex-wrap gap-4">
-        <Link
-          href="#projects"
-          className="rounded-full bg-foreground px-7 py-4 text-sm text-background transition-opacity hover:opacity-80"
-        >
-          Explore my work ↗
-        </Link>
-
-        <Link
-          href="#contact"
-          className="rounded-full border border-border px-7 py-4 text-sm transition-colors hover:bg-surface"
-        >
-          Let's talk
-        </Link>
-      </div>
-
-      <div className="mt-20 flex flex-wrap justify-between gap-4 border-t border-border pt-6">
-        <span className="font-mono text-xs text-muted">
-          YEREVAN, ARMENIA
-        </span>
-
-        <span className="font-mono text-xs text-muted">
-          AVAILABLE WORLDWIDE
-        </span>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[var(--hero-overlay-red)] mix-blend-multiply"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-black/15"
+        />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--header-height))] max-w-[var(--container-width)] flex-col items-center justify-center px-[var(--page-gutter)] text-center">
+          <h1 className="max-w-[14ch] font-[family-name:var(--font-serif)] text-[var(--text-hero)] leading-[1.02] tracking-[0.04em] uppercase text-white drop-shadow-sm">
+            {title}
+          </h1>
+        </div>
       </div>
     </section>
   );

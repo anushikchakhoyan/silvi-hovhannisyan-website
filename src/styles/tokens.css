@@ -1,0 +1,57 @@
+@theme {
+  /* Colors */
+  --color-background: #f8f7f4;
+  --color-foreground: #191919;
+  --color-surface: #ffffff;
+  --color-muted: #777570;
+  --color-border: #e6e4df;
+
+  /* Brand Red (from logo circle) */
+  --color-accent: #c42d27;
+  --color-accent-hover: #a8221d;
+  --color-accent-soft: #f7eceb;
+  --color-accent-dark: #8f1d18;
+
+  /* Typography Families (3 clear roles) */
+  --font-sans: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-logo: "Luckiest Guy", cursive, sans-serif;
+  --font-italic: "Dancing Script", cursive;
+
+  /* Type Scale */
+  --text-hero: clamp(2.5rem, 5vw, 4.25rem);
+  --text-h1: clamp(2rem, 3.8vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-h3: clamp(1.1875rem, 1.5vw, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-nav: 0.75rem;
+
+  /* Breakpoints */
+  --breakpoint-xs: 480px;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Semantic Page Tokens */
+  --page-background: var(--color-background);
+  --page-foreground: var(--color-foreground);
+  --page-surface: var(--color-surface);
+  --page-muted: var(--color-muted);
+  --page-border: var(--color-border);
+  --page-accent: var(--color-accent);
+  --page-accent-hover: var(--color-accent-hover);
+  --page-accent-soft: var(--color-accent-soft);
+  --page-accent-dark: var(--color-accent-dark);
+
+  /* Layout & Section Tokens */
+  --container-width: 1280px;
+  --page-gutter: clamp(20px, 5vw, 80px);
+  --header-height: 84px;
+  --logo-size: 56px;
+  --hero-overlay-red: rgba(196, 45, 39, 0.36);
+  --banner-padding-y: clamp(96px, 15vw, 180px);
+  --section-padding-y: clamp(72px, 10vw, 132px);
+}

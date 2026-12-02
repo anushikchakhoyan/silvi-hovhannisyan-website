@@ -1,81 +1,88 @@
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
-import { Toaster } from "sonner";
-
-import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-
-import { notFound } from "next/navigation";
-
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  Plus_Jakarta_Sans,
+  Luckiest_Guy,
+  Dancing_Script,
+} from "next/font/google";
 
 import "../globals.css";
 
-type Props = {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-};
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
-// 1. Add generateMetadata here
+const luckiestGuy = Luckiest_Guy({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-logo",
+  display: "swap",
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-italic",
+  display: "swap",
+});
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ktav.studio";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({
-    locale,
-    namespace: "Metadata",
-  });
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  const title = t("title");
+  const description = t("description");
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
-      default: t("title"),
-      template: `%s | Anush`,
+      default: `${title} — Bespoke Art & Fine Canvas Printing`,
+      template: `%s | ${title}`,
     },
-    description: t("description"),
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      type: "website",
-      siteName: "Anush Portfolio",
-    },
+    description,
     alternates: {
       canonical: `/${locale}`,
       languages: {
         en: "/en",
         hy: "/hy",
+        "x-default": "/en",
       },
     },
   };
 }
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
-export default async function Layout({
+export default async function LocaleLayout({
   children,
   params,
-}: Props) {
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
-
-  if (!routing.locales.includes(locale as "en" | "hy")) {
-    notFound();
-  }
-
   setRequestLocale(locale);
 
+  // Ապահովում է, որ բոլոր client կոմպոնենտները (ինչպես Header-ը և MobileMenu-ն) ստանան messages-ը
   const messages = await getMessages();
 
   return (
-    <html lang={locale}  data-scribe-recorder-ready="true">
-      <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
-        <NextIntlClientProvider messages={messages}>
+    <html
+      lang={locale}
+      className={`${plusJakartaSans.variable} ${luckiestGuy.variable} ${dancingScript.variable}`}
+      data-scribe-recorder-ready="true"
+    >
+      <body>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
-          <Toaster position="top-right" richColors />
         </NextIntlClientProvider>
       </body>
     </html>
