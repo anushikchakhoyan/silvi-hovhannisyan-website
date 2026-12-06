@@ -2,16 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { FaInstagram, FaViber, FaWhatsapp } from "react-icons/fa6";
-import { FaTelegramPlane } from "react-icons/fa";
 
-import { CONTACT_DATA, SocialChannel } from "@/data/contact";
+import { CONTACT_DATA } from "@/data/contact";
+import { SocialLinks } from "../ui/SocialLinks";
 
 type CopyKey = "phone" | "email";
-
-const ICON_CLASS = "h-4 w-4 sm:h-[18px] sm:w-[18px]";
-const SOCIAL_LINK_CLASS =
-  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white text-[var(--page-accent)] transition-colors hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10";
 
 export function Contact() {
   const t = useTranslations("Contact");
@@ -28,48 +23,10 @@ export function Contact() {
 
   const {
     phone,
-    whatsappPhone,
-    viberPhone,
-    telegramUsername,
     email,
-    instagramUrl,
   } = CONTACT_DATA;
 
-  const cleanWa = whatsappPhone?.replace(/\D/g, "") ?? "";
-  const cleanTg = telegramUsername?.replace(/^@/, "") ?? "";
-  const cleanViber = viberPhone?.replace(/\D/g, "") ?? "";
   const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#";
-
-  const socialChannels: SocialChannel[] = [
-    {
-      key: "whatsapp",
-      label: t("whatsappLabel"),
-      href: `https://wa.me/${cleanWa}`,
-      external: true,
-      icon: <FaWhatsapp className={ICON_CLASS} />,
-    },
-    {
-      key: "telegram",
-      label: t("telegramLabel"),
-      href: `https://t.me/${cleanTg}`,
-      external: true,
-      icon: <FaTelegramPlane className={ICON_CLASS} />,
-    },
-    {
-      key: "instagram",
-      label: t("instagramLabel"),
-      href: `https://www.instagram.com/${cleanTg}/`,
-      external: true,
-      icon: <FaInstagram className={ICON_CLASS} />,
-    },
-    {
-      key: "viber",
-      label: t("viberLabel"),
-      href: `viber://chat?number=%2B${cleanViber}`,
-      external: false,
-      icon: <FaViber className={ICON_CLASS} />,
-    },
-  ];
 
   const handleCopy = async (key: CopyKey, value?: string) => {
     if (!value || !navigator?.clipboard) return;
@@ -125,31 +82,7 @@ export function Contact() {
             </p>
 
             <div className="mt-7 flex items-center gap-3">
-              {socialChannels.map((channel) => (
-                <div key={channel.key} className="group relative inline-flex">
-                  <a
-                    href={channel.href}
-                    {...(channel.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    aria-label={channel.label}
-                    className={SOCIAL_LINK_CLASS}
-                  >
-                    {channel.icon}
-                  </a>
-
-                  <span
-                    role="tooltip"
-                    className="pointer-events-none absolute -top-10 left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-[var(--page-foreground)] px-2.5 py-1 font-[family-name:var(--font-sans)] text-[11px] font-semibold text-white opacity-0 shadow-md transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-within:-translate-y-0.5 group-focus-within:opacity-100"
-                  >
-                    {channel.label}
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--page-foreground)]"
-                    />
-                  </span>
-                </div>
-              ))}
+              <SocialLinks variant="circle" showTooltips className="justify-center" />
             </div>
           </div>
 

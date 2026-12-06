@@ -4,19 +4,20 @@
     "description": "Bespoke art and fine canvas printing designed for calm, expressive interiors."
   },
   "Navigation": {
-    "about": "About",
-    "canvasSizes": "Canvas Sizes",
-    "feedbacks": "Feedbacks",
-    "contact": "Contact",
-    "scrollToBottom": "Scroll to bottom",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "drawerTitle": "Navigation",
-    "drawerSubtitle": "Choose a section",
-    "aboutHint": "Our studio & print craft",
-    "canvasSizesHint": "Proportions & dimensions",
-    "feedbacksHint": "Client experiences & 5★ notes",
-    "contactHint": "Telegram QR, WhatsApp & chat"
+    "about": "Մեր մասին",
+    "canvasSizes": "Կտավի չափսեր",
+    "feedbacks": "Կարծիքներ",
+    "contact": "Կապ",
+    "faq": "ՀՏՀ",
+    "scrollToBottom": "Իջնել ներքև",
+    "openMenu": "Բացել մենյուն",
+    "closeMenu": "Փակել մենյուն",
+    "drawerTitle": "Նավիգացիա",
+    "drawerSubtitle": "Ընտրեք բաժինը",
+    "aboutHint": "Մեր ստուդիան և տպագրության վարպետությունը",
+    "canvasSizesHint": "Համամասնություններ և չափսեր",
+    "feedbacksHint": "Հաճախորդների փորձը և 5★ գնահատականները",
+    "contactHint": "Telegram, WhatsApp, Viber և ուղիղ կապ"
   },
   "Hero": {
     "title": "BESPOKE ART",
@@ -103,11 +104,49 @@
     "copyLabel": "Պատճենել",
     "copiedLabel": "Պատճենված է"
   },
+  "FAQ": {
+    "eyebrow": "Հաճախ տրվող հարցեր",
+    "titleStart": "Պարզ",
+    "titleItalic": "պատասխաններ",
+    "titleEnd": "յուրաքանչյուր քայլի համար։",
+    "description": "Այստեղ հավաքել ենք հիմնական հարցերը՝ կտավի տեսակների, առաքման, որակի և պատվերի ձևակերպման մասին։",
+    "items": {
+      "finishes": {
+        "question": "Ո՞ր տպագրման տեսակներն են հասանելի (սինթետիկ / 100% բամբակյա)։",
+        "answer": "Տպագրում ենք ինչպես սինթետիկ կտավի վրա՝ դիմացկուն ու հստակ գույների համար, այնպես էլ 100% բամբակյա կտավի վրա՝ ավելի բնական, ջերմ և դասական գեղարվեստական ֆակտուրայի համար։"
+      },
+      "shipping": {
+        "question": "Առաքումն ու փաթեթավորումը վճարովի՞ են, թե՞ անվճար։",
+        "answer": "Պաշտպանիչ փաթեթավորումը և առաքումը անվճար են՝ մեր ստուդիայից (Գյումրի, Հայաստան) ապահով տեղ հասցնելու ամբողջ ընթացքում։"
+      },
+      "quality": {
+        "question": "Ինչպե՞ս պահպանել նկարի որակը ուղարկելիս։",
+        "answer": "Որակը չկորցնելու համար խորհուրդ ենք տալիս ուղարկել բնօրինակ բարձր լուծաչափով ֆայլը՝ առանց սեղմման, էլ․ փոստով կամ մեսենջերներով՝ որպես ֆայլ/փաստաթուղթ։"
+      },
+      "sizes": {
+        "question": "Կարո՞ղ ենք ընտրել անհատական կամ ստանդարտ կտավի չափսեր։",
+        "answer": "Այո, կարող եք ընտրել մեր առաջարկած համամասնություններից կամ նշել Ձեր տարածքին համապատասխան չափսը՝ նկարն ուղարկելուց անմիջապես հետո։"
+      },
+      "order": {
+        "question": "Ինչպե՞ս ձևակերպել պատվերը։",
+        "answer": "Ուղարկեք Ձեր նկարը WhatsApp-ով, Telegram-ով, Viber-ով կամ էլ․ փոստով և նշեք ընտրած կտավի չափսը ու տպագրման տեսակը (սինթետիկ կամ 100% բամբակյա)։"
+      }
+    }
+  },
   "Footer": {
-    "tagline": "Bespoke prints, curated canvas sizes, and warm details made for everyday walls.",
-    "exploreTitle": "Explore",
-    "connectTitle": "Connect",
-    "craftedNote": "Bespoke Art & Canvas Studio",
-    "copyright": "© {year} Ktav. All rights reserved."
+    "slogan": "Տպագրություն, որն արտահայտում է Ձեր ինտերիերի ոճը",
+    "tagline": "Անհատական կտավային տպագրություն՝ ճշգրիտ և գեղեցիկ, անվճար փաթեթավորմամբ և առաքմամբ։",
+    "columns": {
+      "sections": "Բաժիններ",
+      "finishes": "Կտավներ",
+      "studio": "Ստուդիա"
+    },
+    "links": {
+      "synthetic": "Սինթետիկ կտավ",
+      "cotton": "100% բամբակյա",
+      "freeShipping": "Անվճար առաքում"
+    },
+    "copyright": "© {year} Ktav։ Բոլոր իրավունքները պաշտպանված են։",
+    "builtByPrefix": "Դիզայնը և կայքի պատրաստումը՝"
   }
 }

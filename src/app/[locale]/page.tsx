@@ -6,6 +6,7 @@ import { Contact } from "@/components/sections/Contact";
 import { EditorialBanner } from "@/components/sections/EditorialBanner";
 import { CanvasSizesCarousel } from "@/components/sections/CanvasSizesCarousel";
 import { Feedbacks } from "@/components/sections/Feedback";
+import { FAQ } from "@/components/sections/FAQ";
 
 export default function HomePage() {
   return (
@@ -17,10 +18,8 @@ export default function HomePage() {
         <About />
         <CanvasSizesCarousel />
         <Feedbacks />
-        <Contact
-          telegramUsername="your_telegram_username"
-          whatsappPhone="374XXXXXXXX"
-        />
+        <FAQ />
+        <Contact />
       </main>
       <Footer />
     </>

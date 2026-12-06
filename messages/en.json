@@ -8,15 +8,16 @@
     "canvasSizes": "Canvas Sizes",
     "feedbacks": "Feedbacks",
     "contact": "Contact",
+    "faq": "FAQ",
     "scrollToBottom": "Scroll to bottom",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "drawerTitle": "Navigation",
     "drawerSubtitle": "Choose a section",
-    "aboutHint": "Our studio & print craft",
-    "canvasSizesHint": "Proportions & dimensions",
-    "feedbacksHint": "Client experiences & 5★ notes",
-    "contactHint": "Telegram QR, WhatsApp & chat"
+    "aboutHint": "Our studio and printing craft",
+    "canvasSizesHint": "Proportions and dimensions",
+    "feedbacksHint": "Client experiences and 5★ reviews",
+    "contactHint": "Telegram, WhatsApp, Viber and direct contact"
   },
   "Hero": {
     "title": "BESPOKE ART",
@@ -83,30 +84,69 @@
       }
     }
   },
- "Contact": {
-    "eyebrow": "Կապ մեզ հետ",
-    "titleStart": "Սկսեք",
-    "titleItalic": "զրույցը",
-    "titleEnd": "Ktav-ի հետ։",
-    "description": "Նկարը կարող եք ուղարկել նշված տարբերակներից որևէ մեկին, որպեսզի որակը պահպանվի։",
-    "orderNote": "Ուղարկելուց հետո խնդրում ենք նշել Ձեր ընտրած կտավի չափսը և տպագրման տեսակը (սինթետիկ / 100% բամբակյա)։",
-    "addressTitle": "ՀԱՍՑԵ",
-    "addressCity": "Գյումրի, Հայաստան",
-    "addressShippingNote": "Անվճար պաշտպանիչ փաթեթավորում և առաքում",
-    "mapsLabel": "ՔԱՐՏԵԶ",
-    "contactsTitle": "ԿՈՆՏԱԿՏՆԵՐ",
-    "emailTitle": "ԷԼ․ ՓՈՍՏ",
+  "Contact": {
+    "eyebrow": "Get in touch",
+    "titleStart": "Start a",
+    "titleItalic": "conversation",
+    "titleEnd": "with Ktav.",
+    "description": "You can send your artwork through any of the listed options so the quality stays intact.",
+    "orderNote": "Once you send it, please specify your chosen canvas size and print finish (synthetic / 100% cotton).",
+    "addressTitle": "ADDRESS",
+    "addressCity": "Gyumri, Armenia",
+    "addressShippingNote": "Free packing and delivery",
+    "mapsLabel": "MAP",
+    "contactsTitle": "PHONE",
+    "emailTitle": "EMAIL",
     "instagramLabel": "Instagram",
     "whatsappLabel": "WhatsApp",
     "viberLabel": "Viber",
-    "copyLabel": "Պատճենել",
-    "copiedLabel": "Պատճենված է"
+    "telegramLabel": "Telegram",
+    "copyLabel": "Copy",
+    "copiedLabel": "Copied"
+  },
+  "FAQ": {
+    "eyebrow": "Frequently Asked Questions",
+    "titleStart": "Clear",
+    "titleItalic": "answers",
+    "titleEnd": "for every step.",
+    "description": "Here we have gathered key answers about canvas types, delivery, quality, and placing an order.",
+    "items": {
+      "finishes": {
+        "question": "Which print finishes are available (synthetic / 100% cotton)?",
+        "answer": "We print on both synthetic canvas for durable, crisp colors and 100% cotton canvas for a more natural, warm, and classic artistic texture."
+      },
+      "shipping": {
+        "question": "Are delivery and packing paid or free?",
+        "answer": "Protective packing and delivery are free throughout the journey from our studio (Gyumri, Armenia) to safe arrival."
+      },
+      "quality": {
+        "question": "How can I preserve image quality when sending?",
+        "answer": "To avoid losing quality, we recommend sending the original high-resolution file uncompressed via email or messengers as a file/document."
+      },
+      "sizes": {
+        "question": "Can we choose custom or standard canvas sizes?",
+        "answer": "Yes, you can choose from our suggested proportions or specify a size that fits your space right after sending the image."
+      },
+      "order": {
+        "question": "How do I place an order?",
+        "answer": "Send your artwork via WhatsApp, Telegram, Viber, or email and specify your chosen canvas size and print type (synthetic or 100% cotton)."
+      }
+    }
   },
   "Footer": {
-    "tagline": "Bespoke prints, curated canvas sizes, and warm details made for everyday walls.",
-    "exploreTitle": "Explore",
-    "connectTitle": "Connect",
-    "craftedNote": "Bespoke Art & Canvas Studio",
-    "copyright": "© {year} Ktav. All rights reserved."
+    "slogan": "Printing that expresses your interior's style",
+    "tagline": "Custom canvas printing — accurate and refined, with free packing and delivery.",
+    "columns": {
+      "sections": "Sections",
+      "finishes": "Canvases",
+      "studio": "Studio"
+    },
+    "links": {
+      "synthetic": "Synthetic canvas",
+      "cotton": "100% cotton",
+      "freeShipping": "Free delivery"
+    },
+    "copyright": "© {year} Ktav. All rights reserved.",
+    "builtByPrefix": "Design and website by"
   }
 }
