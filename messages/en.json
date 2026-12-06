@@ -41,6 +41,32 @@
     "previewCaption": "Studio Preview · Archival Cotton Canvas",
     "ctaLabel": "Explore Canvas Sizes"
   },
+  "InstagramReels": {
+    "eyebrow": "Works in Motion",
+    "titleStart": "Our prints",
+    "titleItalic": "emotions",
+    "description": "Watch print texture, framing details, and finished canvases inside real spaces on our Instagram Reels.",
+    "followButton": "@ktav.armenia",
+    "watchLabel": "Watch on Instagram",
+    "items": {
+      "reel1": {
+        "meta": "100% Cotton",
+        "title": "Rich tones and natural canvas grain in daylight"
+      },
+      "reel2": {
+        "meta": "Studio Process",
+        "title": "From high-resolution artwork to stretched canvas"
+      },
+      "reel3": {
+        "meta": "Interior Scale",
+        "title": "Choosing balanced proportions for a living space"
+      },
+      "reel4": {
+        "meta": "Safe Delivery",
+        "title": "Complimentary protective packing from Gyumri"
+      }
+    }
+  },
   "CanvasSizes": {
     "eyebrow": "Proportions & Scale",
     "titleStart": "Canvas",

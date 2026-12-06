@@ -41,6 +41,32 @@
     "previewCaption": "Studio Preview · Archival Cotton Canvas",
     "ctaLabel": "Explore Canvas Sizes"
   },
+  "InstagramReels": {
+    "eyebrow": "Իրական աշխատանքներ",
+    "titleStart": "Մեր կտավները՝",
+    "titleItalic": "էմոցիաներով",
+    "description": "Դիտեք տպագրության ընթացքը, կտավի հյուսվածքն ու պատրաստի աշխատանքները մեր Instagram-ի Reels բաժնում։",
+    "followButton": "@ktav.armenia",
+    "watchLabel": "Դիտել Instagram-ում",
+    "items": {
+      "reel1": {
+        "meta": "100% բամբակյա",
+        "title": "Գույների խորությունն ու բնական ֆակտուրան ցերեկային լույսի ներքո"
+      },
+      "reel2": {
+        "meta": "Տպագրության ընթացք",
+        "title": "Ինչպես է թվային պատկերը վերածվում պատրաստի կտավի"
+      },
+      "reel3": {
+        "meta": "Ինտերիերի համադրում",
+        "title": "Ճիշտ համամասնությունների ընտրություն հյուրասենյակի համար"
+      },
+      "reel4": {
+        "meta": "Փաթեթավորում",
+        "title": "Անվճար փաթեթավորում Գյումրիից դեպի Ձեր տուն"
+      }
+    }
+  },
   "CanvasSizes": {
     "eyebrow": "Proportions & Scale",
     "titleStart": "Canvas",
