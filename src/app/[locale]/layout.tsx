@@ -30,7 +30,7 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ktav.studio";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ktavner.am";
 
 export async function generateMetadata({
   params,
@@ -55,7 +55,7 @@ export async function generateMetadata({
       languages: {
         en: "/en",
         hy: "/hy",
-        "x-default": "/en",
+        "x-default": "/hy",
       },
     },
   };

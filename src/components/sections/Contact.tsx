@@ -1,68 +1,94 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import QRCode from "qrcode";
-import { Button } from "../ui/Button";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { FaInstagram, FaViber, FaWhatsapp } from "react-icons/fa6";
+import { FaTelegramPlane } from "react-icons/fa";
 
-type ContactProps = {
-  eyebrow?: string;
-  titleStart?: string;
-  titleItalic?: string;
-  titleEnd?: string;
-  description?: string;
-  telegramUsername?: string;
-  whatsappPhone?: string;
-  whatsappPrefillText?: string;
-};
+import { CONTACT_DATA, SocialChannel } from "@/data/contact";
 
-export function Contact({
-  eyebrow = "Get in touch",
-  titleStart = "Start a",
-  titleItalic = "conversation",
-  titleEnd = "with Ktav.",
-  description = "Scan the QR code to open our Telegram chat directly on your phone, or use the quick buttons below to reach us on WhatsApp or Telegram.",
-  telegramUsername = "ktav_printing",
-  whatsappPhone = "37400000000",
-  whatsappPrefillText = "Hello Ktav, I would like to ask about canvas sizes and custom prints.",
-}: ContactProps) {
-  const [qrDataUrl, setQrDataUrl] = useState<string>("");
+type CopyKey = "phone" | "email";
 
-  const cleanUsername = telegramUsername.replace(/^@/, "");
-  const telegramUrl = `https://t.me/${cleanUsername}`;
-  const cleanPhone = whatsappPhone.replace(/[^\d]/g, "");
-  const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-    whatsappPrefillText
-  )}`;
+const ICON_CLASS = "h-4 w-4 sm:h-[18px] sm:w-[18px]";
+const SOCIAL_LINK_CLASS =
+  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white text-[var(--page-accent)] transition-colors hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-10 sm:w-10";
+
+export function Contact() {
+  const t = useTranslations("Contact");
+  const [copiedKey, setCopiedKey] = useState<CopyKey | null>(null);
+  const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    let isMounted = true;
-
-    QRCode.toDataURL(telegramUrl, {
-      width: 280,
-      margin: 2,
-      color: {
-        dark: "#191919",
-        light: "#ffffff",
-      },
-    })
-      .then((url) => {
-        if (isMounted) {
-          setQrDataUrl(url);
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setQrDataUrl("");
-        }
-      });
-
     return () => {
-      isMounted = false;
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
     };
-  }, [telegramUrl]);
+  }, []);
 
-  const openExternalLink = (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
+  const {
+    phone,
+    whatsappPhone,
+    viberPhone,
+    telegramUsername,
+    email,
+    instagramUrl,
+  } = CONTACT_DATA;
+
+  const cleanWa = whatsappPhone?.replace(/\D/g, "") ?? "";
+  const cleanTg = telegramUsername?.replace(/^@/, "") ?? "";
+  const cleanViber = viberPhone?.replace(/\D/g, "") ?? "";
+  const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#";
+
+  const socialChannels: SocialChannel[] = [
+    {
+      key: "whatsapp",
+      label: t("whatsappLabel"),
+      href: `https://wa.me/${cleanWa}`,
+      external: true,
+      icon: <FaWhatsapp className={ICON_CLASS} />,
+    },
+    {
+      key: "telegram",
+      label: t("telegramLabel"),
+      href: `https://t.me/${cleanTg}`,
+      external: true,
+      icon: <FaTelegramPlane className={ICON_CLASS} />,
+    },
+    {
+      key: "instagram",
+      label: t("instagramLabel"),
+      href: `https://www.instagram.com/${cleanTg}/`,
+      external: true,
+      icon: <FaInstagram className={ICON_CLASS} />,
+    },
+    {
+      key: "viber",
+      label: t("viberLabel"),
+      href: `viber://chat?number=%2B${cleanViber}`,
+      external: false,
+      icon: <FaViber className={ICON_CLASS} />,
+    },
+  ];
+
+  const handleCopy = async (key: CopyKey, value?: string) => {
+    if (!value || !navigator?.clipboard) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+
+      timeoutRef.current = window.setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+        timeoutRef.current = null;
+      }, 1600);
+    } catch {
+      setCopiedKey(null);
+    }
   };
 
   return (
@@ -71,83 +97,126 @@ export function Contact({
       aria-labelledby="contact-heading"
       className="w-full bg-[var(--page-background)] py-[var(--section-padding-y)] px-[var(--page-gutter)]"
     >
-      <div className="mx-auto max-w-[var(--container-width)] overflow-hidden rounded-3xl bg-[var(--page-accent)] px-6 py-10 text-white shadow-sm sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Ձախ մաս՝ վերնագիր, նկարագրություն և WhatsApp / Telegram կոճակներ */}
-          <div className="lg:col-span-7">
+      <div className="mx-auto max-w-[var(--container-width)] rounded-3xl bg-[var(--page-accent)] px-6 py-10 text-white shadow-sm sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-14">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Ձախ մաս՝ վերնագիր, նկարագրություն և սոցիալական իկոնկաներ */}
+          <div className="lg:col-span-6">
             <span className="mb-3 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-white/85">
-              {eyebrow}
+              {t("eyebrow")}
             </span>
 
             <h2
               id="contact-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white"
             >
-              {titleStart}{" "}
+              {t("titleStart")}{" "}
               <span className="font-[family-name:var(--font-italic)] text-[clamp(2.55rem,5.4vw,4.2rem)] font-bold text-white">
-                {titleItalic}
+                {t("titleItalic")}
               </span>{" "}
-              {titleEnd}
+              {t("titleEnd")}
             </h2>
 
-            <p className="mt-5 max-w-[54ch] font-[family-name:var(--font-sans)] text-sm leading-[1.7] text-white/90 sm:text-[var(--text-body)]">
-              {description}
+            <p className="mt-5 max-w-[52ch] font-[family-name:var(--font-sans)] text-sm leading-[1.7] text-white/95 sm:text-[var(--text-body)]">
+              {t("description")}
             </p>
 
-            {/* Կոճակներ՝ սպիտակ ֆոն + outline + hover + փոքր չափս mobile-ի համար */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => openExternalLink(whatsappUrl)}
-                className="border-white bg-white text-[var(--page-foreground)] hover:border-white hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent-dark)] sm:h-10 sm:px-5 sm:text-sm"
-              >
-                WhatsApp
-              </Button>
+            <p className="mt-2.5 max-w-[52ch] font-[family-name:var(--font-sans)] text-xs leading-[1.6] text-white/85 sm:text-sm">
+              {t("orderNote")}
+            </p>
 
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => openExternalLink(telegramUrl)}
-                className="border-white bg-white text-[var(--page-foreground)] hover:border-white hover:bg-[var(--page-accent-soft)] hover:text-[var(--page-accent-dark)] sm:h-10 sm:px-5 sm:text-sm"
-              >
-                Telegram
-              </Button>
+            <div className="mt-7 flex items-center gap-3">
+              {socialChannels.map((channel) => (
+                <div key={channel.key} className="group relative inline-flex">
+                  <a
+                    href={channel.href}
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    aria-label={channel.label}
+                    className={SOCIAL_LINK_CLASS}
+                  >
+                    {channel.icon}
+                  </a>
+
+                  <span
+                    role="tooltip"
+                    className="pointer-events-none absolute -top-10 left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-[var(--page-foreground)] px-2.5 py-1 font-[family-name:var(--font-sans)] text-[11px] font-semibold text-white opacity-0 shadow-md transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-within:-translate-y-0.5 group-focus-within:opacity-100"
+                  >
+                    {channel.label}
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--page-foreground)]"
+                    />
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Աջ մաս՝ Telegram չատի QR կոդ */}
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="flex w-full max-w-[300px] flex-col items-center rounded-2xl border border-white/30 bg-white p-5 text-center text-[var(--page-foreground)] shadow-xs sm:p-6">
-              <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--page-accent)]">
-                Scan For Telegram Chat
-              </span>
-
-              <div className="mt-4 flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl border border-[var(--page-border)] bg-white p-2 sm:h-52 sm:w-52">
-                {qrDataUrl ? (
-                  <img
-                    src={qrDataUrl}
-                    alt={`QR code to open Telegram chat with @${cleanUsername}`}
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <span className="text-[var(--text-small)] text-[var(--page-muted)]">
-                    Loading QR...
-                  </span>
-                )}
+          {/* Աջ մաս՝ կոմպակտ ՀԱՍՑԵ / ԿՈՆՏԱԿՏՆԵՐ / ԷԼ․ ՓՈՍՏ */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-white/25 bg-[var(--page-background)] p-5 text-[var(--page-foreground)] shadow-xs sm:p-7">
+              <div>
+                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
+                  {t("addressTitle")}
+                </p>
+                <p className="mt-2 font-[family-name:var(--font-sans)] text-sm font-semibold text-[var(--page-foreground)] sm:text-base">
+                  {t("addressCity")}
+                </p>
+                <p className="mt-1 font-[family-name:var(--font-sans)] text-xs text-[var(--page-muted)] sm:text-sm">
+                  {t("addressShippingNote")}
+                </p>
               </div>
 
-              <a
-                href={telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 font-[family-name:var(--font-sans)] text-[var(--text-small)] font-bold text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)]"
-              >
-                @{cleanUsername}
-              </a>
-              <span className="mt-1 text-xs text-[var(--page-muted)]">
-                Point camera to start chat
-              </span>
+              <hr className="my-5 border-[var(--page-border)]" />
+
+              <div>
+                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
+                  {t("contactsTitle")}
+                </p>
+
+                <div className="mt-2.5 flex items-baseline justify-between gap-3">
+                  <a
+                    href={telHref}
+                    className="font-[family-name:var(--font-sans)] text-base font-bold tracking-[-0.01em] text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)] sm:text-lg"
+                  >
+                    {phone}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("phone", phone)}
+                    className="text-[11px] font-semibold text-[var(--page-accent)] transition-opacity hover:opacity-75"
+                  >
+                    {copiedKey === "phone" ? t("copiedLabel") : t("copyLabel")}
+                  </button>
+                </div>
+              </div>
+
+              <hr className="my-5 border-[var(--page-border)]" />
+
+              <div>
+                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
+                  {t("emailTitle")}
+                </p>
+
+                <div className="mt-2 flex items-baseline justify-between gap-3">
+                  <a
+                    href={`mailto:${email}`}
+                    className="break-all font-[family-name:var(--font-sans)] text-sm font-bold text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)] sm:text-base"
+                  >
+                    {email}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("email", email)}
+                    className="shrink-0 text-[11px] font-semibold text-[var(--page-accent)] transition-opacity hover:opacity-75"
+                  >
+                    {copiedKey === "email" ? t("copiedLabel") : t("copyLabel")}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>

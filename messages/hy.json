@@ -1,17 +1,113 @@
 {
   "Metadata": {
-    "title": "Անուշ | Frontend Engineer",
-    "description": "Frontend Engineer-ի անձնական պորտֆոլիոն։"
+    "title": "Ktav",
+    "description": "Bespoke art and fine canvas printing designed for calm, expressive interiors."
   },
-  "HomePage": {
-    "title": "Ստեղծում եմ թվային փորձառություններ՝ մտածված մոտեցմամբ։",
-    "description": "Frontend Engineer՝ UI Engineering-ի և Design Systems-ի ուղղվածությամբ։"
+  "Navigation": {
+    "about": "About",
+    "canvasSizes": "Canvas Sizes",
+    "feedbacks": "Feedbacks",
+    "contact": "Contact",
+    "scrollToBottom": "Scroll to bottom",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "drawerTitle": "Navigation",
+    "drawerSubtitle": "Choose a section",
+    "aboutHint": "Our studio & print craft",
+    "canvasSizesHint": "Proportions & dimensions",
+    "feedbacksHint": "Client experiences & 5★ notes",
+    "contactHint": "Telegram QR, WhatsApp & chat"
+  },
+  "Hero": {
+    "title": "BESPOKE ART",
+    "imageAlt": "Framed canvas artworks arranged on a gallery wall"
+  },
+  "EditorialBanner": {
+    "eyebrow": "crafted to last",
+    "titleStart": "Art that feels",
+    "titleItalic": "personal",
+    "titleEnd": "on every wall.",
+    "description": "Thoughtful compositions, custom canvas proportions, and archival print quality made for living spaces."
   },
   "About": {
-    "label": "02 / ԻՄ ՄԱՍԻՆ",
-    "title": "Ավելին, քան պարզապես կոդ գրելն է։",
-    "paragraph1": "Ես Frontend Engineer եմ, ով սիրում է ստեղծել ինտուիտիվ, հասանելի և տեսողականորեն մշակված թվային փորձառություններ։",
-    "paragraph2": "Իմ աշխատանքը կենտրոնացած է բարդ պահանջները մասշտաբավորվող UI ճարտարապետության, վերօգտագործվող կոմպոնենտների և միասնական Design System-ների վերածելու վրա։",
-    "paragraph3": "Ինձ հետաքրքրում է ինժեներիայի և դիզայնի հատումը, որտեղ մտածված իրականացումը միավորվում է օգտատիրոջ համար արժեքավոր փորձառության հետ։"
+    "eyebrow": "About Ktav",
+    "titleStart": "Crafted for spaces that",
+    "titleItalic": "breathe",
+    "titleEnd": "character.",
+    "description": "We create bespoke art prints and fine canvas works tailored to real interiors. Every proportion, edge, and tone is calibrated so your walls feel intentional rather than crowded.",
+    "deliveryNote": "Free protective packing and delivery included.",
+    "previewImageAlt": "Framed canvas preview in a warm sunlit room",
+    "previewCaption": "Studio Preview · Archival Cotton Canvas",
+    "ctaLabel": "Explore Canvas Sizes"
+  },
+  "CanvasSizes": {
+    "eyebrow": "Proportions & Scale",
+    "titleStart": "Canvas",
+    "titleItalic": "sizes",
+    "titleEnd": "in proportion.",
+    "previousLabel": "Previous canvas size",
+    "nextLabel": "Next canvas size",
+    "activeBadge": "Active"
+  },
+  "Feedbacks": {
+    "eyebrow": "12K+ Happy Prints",
+    "titleStart": "Client",
+    "titleItalic": "Experiences",
+    "titleEnd": "",
+    "actionLabel": "Start a Chat",
+    "starsAriaLabel": "5 out of 5 stars",
+    "items": {
+      "fb1": {
+        "quote": "Outstanding canvas tones and crisp print detail",
+        "handle": "@narek_studio"
+      },
+      "fb2": {
+        "quote": "Fast, thoughtful sizing guidance from start to finish",
+        "handle": "@mariam_interiors"
+      },
+      "fb3": {
+        "quote": "Consistently clean framing and warm paper feel!!",
+        "handle": "@tatev_home"
+      },
+      "fb4": {
+        "quote": "Exceeded expectations on our living room wall",
+        "handle": "@david_arch"
+      },
+      "fb5": {
+        "quote": "Sleek proportions, effortless delivery experience",
+        "handle": "@ani_design"
+      },
+      "fb6": {
+        "quote": "Print quality that speaks volumes in daylight",
+        "handle": "@armen_gallery"
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Կապ մեզ հետ",
+    "titleStart": "Սկսեք",
+    "titleItalic": "զրույցը",
+    "titleEnd": "Ktav-ի հետ։",
+    "description": "Նկարը կարող եք ուղարկել նշված տարբերակներից որևէ մեկին, որպեսզի որակը պահպանվի։",
+    "orderNote": "Ուղարկելուց հետո խնդրում ենք նշել Ձեր ընտրած կտավի չափսը և տպագրման տեսակը (սինթետիկ / 100% բամբակյա)։",
+    "addressTitle": "ՀԱՍՑԵ",
+    "addressCity": "Գյումրի, Հայաստան",
+    "addressShippingNote": "Անվճար փաթեթավորում և առաքում",
+    "mapsLabel": "ՔԱՐՏԵԶ",
+    "contactsTitle": "ՀԵՌԱԽՈՍ",
+    "emailTitle": "ԷԼ․ ՓՈՍՏ",
+    "instagramLabel": "Instagram",
+    "whatsappLabel": "WhatsApp",
+    "viberLabel": "Viber",
+    "telegramLabel": "Telegram",
+    "copyLabel": "Պատճենել",
+    "copiedLabel": "Պատճենված է"
+  },
+  "Footer": {
+    "tagline": "Bespoke prints, curated canvas sizes, and warm details made for everyday walls.",
+    "exploreTitle": "Explore",
+    "connectTitle": "Connect",
+    "craftedNote": "Bespoke Art & Canvas Studio",
+    "copyright": "© {year} Ktav. All rights reserved."
   }
 }

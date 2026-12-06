@@ -47,29 +47,7 @@
     "titleEnd": "in proportion.",
     "previousLabel": "Previous canvas size",
     "nextLabel": "Next canvas size",
-    "activeBadge": "Active",
-    "items": {
-      "miniSquare": {
-        "label": "Compact Square",
-        "dimensions": "30 × 30 cm · 12 × 12 in",
-        "placementHint": "Bookshelves, entry consoles, or gallery clusters"
-      },
-      "classicPortrait": {
-        "label": "Classic Portrait",
-        "dimensions": "50 × 70 cm · 20 × 28 in",
-        "placementHint": "Reading corners, narrow walls, and vertical accents"
-      },
-      "editorialLandscape": {
-        "label": "Editorial Landscape",
-        "dimensions": "90 × 60 cm · 35 × 24 in",
-        "placementHint": "Above sofas, dining tables, and calm focal walls"
-      },
-      "panoramicWide": {
-        "label": "Panoramic Statement",
-        "dimensions": "120 × 60 cm · 47 × 24 in",
-        "placementHint": "Wide living rooms, studio walls, and architectural spans"
-      }
-    }
+    "activeBadge": "Active"
   },
   "Feedbacks": {
     "eyebrow": "12K+ Happy Prints",
@@ -105,19 +83,24 @@
       }
     }
   },
-  "Contact": {
-    "eyebrow": "Get in touch",
-    "titleStart": "Start a",
-    "titleItalic": "conversation",
-    "titleEnd": "with Ktav.",
-    "description": "Scan the QR code to open our Telegram chat directly on your phone, or use the quick buttons below to reach us on WhatsApp or Telegram.",
-    "whatsappButton": "WhatsApp",
-    "telegramButton": "Telegram",
-    "whatsappPrefillText": "Hello Ktav, I would like to ask about canvas sizes and custom prints.",
-    "qrBadge": "Scan For Telegram Chat",
-    "qrLoading": "Loading QR...",
-    "qrHint": "Point camera to start chat",
-    "qrAlt": "QR code to open Telegram chat with {handle}"
+ "Contact": {
+    "eyebrow": "Կապ մեզ հետ",
+    "titleStart": "Սկսեք",
+    "titleItalic": "զրույցը",
+    "titleEnd": "Ktav-ի հետ։",
+    "description": "Նկարը կարող եք ուղարկել նշված տարբերակներից որևէ մեկին, որպեսզի որակը պահպանվի։",
+    "orderNote": "Ուղարկելուց հետո խնդրում ենք նշել Ձեր ընտրած կտավի չափսը և տպագրման տեսակը (սինթետիկ / 100% բամբակյա)։",
+    "addressTitle": "ՀԱՍՑԵ",
+    "addressCity": "Գյումրի, Հայաստան",
+    "addressShippingNote": "Անվճար պաշտպանիչ փաթեթավորում և առաքում",
+    "mapsLabel": "ՔԱՐՏԵԶ",
+    "contactsTitle": "ԿՈՆՏԱԿՏՆԵՐ",
+    "emailTitle": "ԷԼ․ ՓՈՍՏ",
+    "instagramLabel": "Instagram",
+    "whatsappLabel": "WhatsApp",
+    "viberLabel": "Viber",
+    "copyLabel": "Պատճենել",
+    "copiedLabel": "Պատճենված է"
   },
   "Footer": {
     "tagline": "Bespoke prints, curated canvas sizes, and warm details made for everyday walls.",
