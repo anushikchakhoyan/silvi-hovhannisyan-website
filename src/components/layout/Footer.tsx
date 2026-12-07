@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Logo } from "./Logo";
 import { SocialLinks } from "../ui/SocialLinks";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 const PERSONAL_SITE = {
   name: "anunderline",
@@ -58,9 +59,11 @@ export default function Footer() {
               {t("slogan")}
             </p>
 
-            <p className="mt-2.5 max-w-[40ch] font-[family-name:var(--font-sans)] text-xs leading-[1.65] text-[var(--page-muted)] sm:text-sm">
+            <p className="mt-2.5 mb-4 max-w-[40ch] font-[family-name:var(--font-sans)] text-xs leading-[1.65] text-[var(--page-muted)] sm:text-sm">
               {t("tagline")}
             </p>
+
+            <LanguageSwitcher />
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7 md:justify-items-end">

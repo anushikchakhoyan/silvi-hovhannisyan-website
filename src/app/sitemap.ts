@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 
 export const dynamic = "force-static";
 
-const SITE_URL = "https://ktavner.am";
+const SITE_URL = "https://anushikchakhoyan.github.io/silvi-hovhannisyan-website/";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [""];

@@ -9,7 +9,25 @@ import { Feedbacks } from "@/components/sections/Feedback";
 import { FAQ } from "@/components/sections/FAQ";
 import { Work } from "@/components/sections/Work";
 
-export default function HomePage() {
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as "en" | "hy")) {
+    return null;
+  }
+
+  // Must run before any next-intl translation functions
+  setRequestLocale(locale);
+
+  const t = await getTranslations("HomePage");
+
   return (
     <>
       <Hero title="BESPOKE ART" />

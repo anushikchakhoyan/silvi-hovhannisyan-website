@@ -1,6 +1,14 @@
+
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
+
 import {
   Plus_Jakarta_Sans,
   Luckiest_Guy,
@@ -32,7 +40,15 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ktavner.am";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://anushikchakhoyan.github.io";
+
+const BASE_PATH = "/silvi-hovhannisyan-website";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -40,35 +56,56 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  if (!routing.locales.includes(locale as "en" | "hy")) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+
+  const t = await getTranslations({
+    locale,
+    namespace: "Metadata",
+  });
 
   const title = t("title");
   const description = t("description");
 
+  const localeUrl = `${BASE_PATH}/${locale}/`;
+
   return {
     metadataBase: new URL(SITE_URL),
+
     title: {
       default: `${title} — Bespoke Art & Fine Canvas Printing`,
       template: `%s | ${title}`,
     },
+
     description,
+
     icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon.ico",
+      icon: `${BASE_PATH}/favicon.ico`,
+      shortcut: `${BASE_PATH}/favicon.ico`,
     },
+
     alternates: {
-      canonical: `/${locale}`,
+      canonical: localeUrl,
       languages: {
-        en: "/en",
-        hy: "/hy",
-        "x-default": "/hy",
+        en: `${BASE_PATH}/en/`,
+        hy: `${BASE_PATH}/hy/`,
+        "x-default": `${BASE_PATH}/hy/`,
       },
     },
-  };
-}
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+    openGraph: {
+      title,
+      description,
+      url: localeUrl,
+      siteName: title,
+      locale: locale === "hy" ? "hy_AM" : "en_US",
+      type: "website",
+    },
+  };
 }
 
 export default async function LocaleLayout({
@@ -79,9 +116,14 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
+  if (!routing.locales.includes(locale as "en" | "hy")) {
+    notFound();
+  }
+
+  // Required for static rendering with next-intl.
   setRequestLocale(locale);
 
-  // Ապահովում է, որ բոլոր client կոմպոնենտները (ինչպես Header-ը և MobileMenu-ն) ստանան messages-ը
   const messages = await getMessages();
 
   return (
@@ -91,7 +133,10 @@ export default async function LocaleLayout({
       data-scribe-recorder-ready="true"
     >
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider
+          locale={locale}
+          messages={messages}
+        >
           {children}
         </NextIntlClientProvider>
       </body>
