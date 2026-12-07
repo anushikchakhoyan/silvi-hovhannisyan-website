@@ -1,7 +1,7 @@
 "use client";
 
 import { CanvasSizeItem, DEFAULT_CANVAS_SIZES } from "@/data/canvas";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type CanvasSizesCarouselProps = {
   items?: CanvasSizeItem[];
@@ -11,35 +11,68 @@ export function CanvasSizesCarousel({
   items = DEFAULT_CANVAS_SIZES,
 }: CanvasSizesCarouselProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [perPage, setPerPage] = useState(1);
 
-  const scrollToSlide = (index: number) => {
-    const clampedIndex = Math.max(0, Math.min(index, items.length - 1));
-    setActiveIndex(clampedIndex);
+  useEffect(() => {
+    const updatePerPage = () => {
+      if (window.innerWidth >= 1280) {
+        setPerPage(4);
+      } else if (window.innerWidth >= 768) {
+        setPerPage(2);
+      } else {
+        setPerPage(1);
+      }
+    };
 
-    const track = trackRef.current;
-    if (!track) return;
+    updatePerPage();
+    window.addEventListener("resize", updatePerPage);
+    return () => window.removeEventListener("resize", updatePerPage);
+  }, []);
 
-    const slideEl = track.children[clampedIndex] as HTMLElement | undefined;
-    if (slideEl) {
-      slideEl.scrollIntoView({
+  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+
+  const scrollToPage = useCallback(
+    (pageIndex: number) => {
+      const clampedPage = Math.max(0, Math.min(pageIndex, totalPages - 1));
+      setCurrentPage(clampedPage);
+
+      const track = trackRef.current;
+      if (!track) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetLeft = Math.min(maxScroll, clampedPage * track.clientWidth);
+
+      track.scrollTo({
+        left: targetLeft,
         behavior: "smooth",
-        block: "nearest",
-        inline: "start",
       });
-    }
-  };
+    },
+    [totalPages]
+  );
 
   const handleScroll = () => {
     const track = trackRef.current;
     if (!track) return;
 
-    const slideWidth = track.clientWidth;
-    if (slideWidth <= 0) return;
+    const pageWidth = track.clientWidth;
+    if (pageWidth <= 0) return;
 
-    const nextIndex = Math.round(track.scrollLeft / slideWidth);
-    if (nextIndex !== activeIndex && nextIndex >= 0 && nextIndex < items.length) {
-      setActiveIndex(nextIndex);
+    const maxScroll = Math.max(1, track.scrollWidth - pageWidth);
+    const currentScroll = track.scrollLeft;
+
+    if (currentScroll >= maxScroll - 4) {
+      setCurrentPage(totalPages - 1);
+      return;
+    }
+
+    const detectedPage = Math.min(
+      totalPages - 1,
+      Math.max(0, Math.round(currentScroll / pageWidth))
+    );
+
+    if (detectedPage !== currentPage) {
+      setCurrentPage(detectedPage);
     }
   };
 
@@ -50,7 +83,7 @@ export function CanvasSizesCarousel({
       className="w-full border-t border-[var(--page-border)] bg-[var(--page-surface)] py-[var(--section-padding-y)] px-[var(--page-gutter)]"
     >
       <div className="mx-auto max-w-[var(--container-width)]">
-        {/* Վերնագիր և կառավարման կոճակներ */}
+        {/* Վերնագիր և էջ առ էջ կառավարման կոճակներ */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <span className="mb-2 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
@@ -71,18 +104,18 @@ export function CanvasSizesCarousel({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => scrollToSlide(activeIndex - 1)}
-              disabled={activeIndex === 0}
-              aria-label="Previous canvas size"
+              onClick={() => scrollToPage(currentPage - 1)}
+              disabled={currentPage === 0}
+              aria-label="Previous canvas sizes page"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--page-border)] bg-[var(--page-background)] text-[var(--page-foreground)] transition-colors hover:border-[var(--page-accent)] hover:text-[var(--page-accent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               ←
             </button>
             <button
               type="button"
-              onClick={() => scrollToSlide(activeIndex + 1)}
-              disabled={activeIndex === items.length - 1}
-              aria-label="Next canvas size"
+              onClick={() => scrollToPage(currentPage + 1)}
+              disabled={currentPage >= totalPages - 1}
+              aria-label="Next canvas sizes page"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--page-border)] bg-[var(--page-background)] text-[var(--page-foreground)] transition-colors hover:border-[var(--page-accent)] hover:text-[var(--page-accent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               →
@@ -90,70 +123,90 @@ export function CanvasSizesCarousel({
           </div>
         </div>
 
-        {/* Կարուսել-սլայդեր (մոբայլում սահուն swipe + snap) */}
+        {/* Կարուսել-սլայդեր (էջ առ էջ սահում) */}
         <div
           ref={trackRef}
           onScroll={handleScroll}
           role="region"
           aria-roledescription="carousel"
           aria-label="Canvas sizes slider"
-          className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 scroll-smooth touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible xl:grid-cols-4"
+          className="mt-10 flex items-stretch snap-x snap-mandatory gap-6 overflow-x-auto pt-1 pb-5 scroll-smooth touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {items.map((item, idx) => {
-            const isCurrent = idx === activeIndex;
-            return (
-              <article
-                key={item.id}
-                className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[var(--page-border)] bg-[var(--page-background)] p-6 transition-colors hover:border-[var(--page-accent)]/60 md:w-auto md:max-w-none md:shrink"
-              >
-                {/* Հետաքրքիր կտավի չափսի placeholder շրջանակ */}
-                <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-dashed border-[var(--page-border)] bg-[var(--page-surface)] p-5">
-                  <div
-                    className={`${item.ratioClass} relative flex flex-col items-center justify-center rounded-md border-2 border-[var(--page-accent)] bg-[var(--page-accent-soft)] p-3 text-center shadow-xs`}
-                  >
-                    <span className="font-[family-name:var(--font-sans)] text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--page-accent)]">
-                      {item.dimensions.split("·")[0].trim()}
-                    </span>
-                    <span className="mt-1 text-[10px] font-medium text-[var(--page-muted)]">
-                      {item.label}
-                    </span>
-                  </div>
+          {items.map((item) => (
+            <article
+              key={item.id}
+              className="flex h-auto w-full shrink-0 snap-start flex-col rounded-2xl border border-[var(--page-border)] bg-[var(--page-background)] p-6 transition-colors hover:border-[var(--page-accent)]/60 md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-4.5rem)/4)]"
+            >
+              {/* Չափսերի համամասնական preview շրջանակ */}
+              <div className="relative flex h-[205px] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[var(--page-border)] bg-[var(--page-surface)] p-4">
+                {/* Չափսային չափիչ գծեր՝ եզրերին */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-2.5 left-3 font-[family-name:var(--font-sans)] text-[10px] font-semibold tracking-[0.14em] uppercase text-[var(--page-muted)]/70"
+                >
+                  Scale
+                </span>
+                {/* Կտավի համամասնական ուղղանկյուն */}
+                <div
+                  className={`${item.ratioClass} relative flex max-h-full max-w-full flex-col items-center justify-center rounded-md border-2 border-[var(--page-accent)] bg-[var(--page-accent-soft)]/80 px-3 py-2 text-center shadow-xs transition-transform duration-300 hover:scale-[1.03]`}
+                >
+                  {/* Ներքին նուրբ շրջանակ (passe-partout/canvas edge feel) */}
+                  <div className="pointer-events-none absolute inset-1 rounded-[3px] border border-[var(--page-accent)]/25" />
+                  <span className="relative z-10 font-[family-name:var(--font-sans)] text-xs font-extrabold tracking-[0.06em] text-[var(--page-accent)]">
+                    {item.dimensions}
+                  </span>
+                </div>
+              </div>
+
+              {/* Չափսի վերնագիր*/}
+              <div className="mt-3 flex min-h-[32px] items-center justify-between gap-2">
+                <h3 className="font-[family-name:var(--font-sans)] text-lg font-bold tracking-[-0.01em] text-[var(--page-foreground)]">
+                  {item.dimensions}
+                </h3>
+              </div> 
+          
+              {/* Տեղադրման խորհուրդ */}
+              <p className="mt-2 flex-1 font-[family-name:var(--font-sans)] text-xs leading-[1.65] text-[var(--page-muted)] sm:text-sm">
+                {item.placementHint}
+              </p>
+
+               {/* Գների բլոկ */}
+              <div className="mt-0.5 rounded-xl border border-[var(--page-accent)]/25 bg-[var(--page-accent-soft)]/50 p-3.5">
+                <div className="flex items-center justify-between gap-3 py-1">
+                  <span className="font-[family-name:var(--font-sans)] text-xs font-semibold text-[var(--page-foreground)]/80">
+                    Սինթետիկ
+                  </span>
+                  <span className="font-[family-name:var(--font-sans)] text-sm font-extrabold text-[var(--page-foreground)] sm:text-[15px]">
+                    {item.syntheticPrice ?? "—"}
+                  </span>
                 </div>
 
-                {/* Նկարագրություն */}
-                <div className="mt-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-[var(--text-h3)] font-bold text-[var(--page-foreground)]">
-                      {item.label}
-                    </h3>
-                    {isCurrent && (
-                      <span className="rounded-full bg-[var(--page-accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--page-accent)]">
-                        Active
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-[var(--text-small)] font-semibold text-[var(--page-accent)]">
-                    {item.dimensions}
-                  </p>
-                  <p className="mt-2.5 text-[var(--text-small)] leading-[1.6] text-[var(--page-muted)]">
-                    {item.placementHint}
-                  </p>
+                <div className="my-1.5 border-t border-[var(--page-border)]" />
+
+                <div className="flex items-center justify-between gap-3 py-1">
+                  <span className="font-[family-name:var(--font-sans)] text-xs font-semibold text-[var(--page-foreground)]/80">
+                    100% բամբակյա
+                  </span>
+                  <span className="font-[family-name:var(--font-sans)] text-base font-extrabold text-[var(--page-accent)] sm:text-[17px]">
+                    {item.cottonPrice ?? "—"}
+                  </span>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+
+            </article>
+          ))}
         </div>
 
-        {/* Կետիկային ինդիկատորներ (հատկապես հարմար mobile-ի համար) */}
-        <div className="mt-6 flex items-center justify-center gap-2.5 md:hidden">
-          {items.map((item, idx) => (
+        {/* Էջերի կետիկային ինդիկատորներ */}
+        <div className="mt-6 flex items-center justify-center gap-2.5">
+          {Array.from({ length: totalPages }).map((_, pageIdx) => (
             <button
-              key={item.id}
+              key={pageIdx}
               type="button"
-              onClick={() => scrollToSlide(idx)}
-              aria-label={`Go to ${item.label}`}
+              onClick={() => scrollToPage(pageIdx)}
+              aria-label={`Go to page ${pageIdx + 1}`}
               className={`h-2.5 rounded-full transition-all ${
-                idx === activeIndex
+                pageIdx === currentPage
                   ? "w-7 bg-[var(--page-accent)]"
                   : "w-2.5 bg-[var(--page-border)]"
               }`}
