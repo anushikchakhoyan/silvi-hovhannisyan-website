@@ -10,7 +10,7 @@ interface SocialLinksProps {
 interface SocialItem {
   key: string;
   label: string;
-  href: string;
+  href: string | undefined;
   external: boolean;
   icon: React.ReactNode;
 }

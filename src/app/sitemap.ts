@@ -1,13 +1,25 @@
 import type { MetadataRoute } from "next";
+import { routing } from "@/i18n/routing";
+
+export const dynamic = "force-static";
+
+const SITE_URL = "https://ktavner.am";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ktavner.am";
-  const locales = ["en", "hy"];
+  const pages = [""];
 
-  return locales.map((locale) => ({
-    url: `${siteUrl}/${locale}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 1,
-  }));
+  return pages.flatMap((page) =>
+    routing.locales.map((locale) => ({
+      url: `${SITE_URL}/${locale}${page}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 1,
+      alternates: {
+        languages: {
+          en: `${SITE_URL}/en${page}`,
+          hy: `${SITE_URL}/hy${page}`,
+        },
+      },
+    }))
+  );
 }

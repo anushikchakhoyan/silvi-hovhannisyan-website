@@ -7,6 +7,8 @@ import {
   Dancing_Script,
 } from "next/font/google";
 
+import { routing } from "@/i18n/routing";
+
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -50,6 +52,10 @@ export async function generateMetadata({
       template: `%s | ${title}`,
     },
     description,
+    icons: {
+      icon: "/favicon.ico",
+      shortcut: "/favicon.ico",
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -59,6 +65,10 @@ export async function generateMetadata({
       },
     },
   };
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({
