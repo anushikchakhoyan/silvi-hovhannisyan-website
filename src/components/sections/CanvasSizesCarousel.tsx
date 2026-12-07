@@ -1,6 +1,7 @@
 "use client";
 
 import { CanvasSizeItem, DEFAULT_CANVAS_SIZES } from "@/data/canvas";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type CanvasSizesCarouselProps = {
@@ -10,6 +11,7 @@ type CanvasSizesCarouselProps = {
 export function CanvasSizesCarousel({
   items = DEFAULT_CANVAS_SIZES,
 }: CanvasSizesCarouselProps) {
+  const t = useTranslations("CanvasSizes");
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [perPage, setPerPage] = useState(1);
@@ -87,17 +89,16 @@ export function CanvasSizesCarousel({
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <span className="mb-2 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
-              Proportions &amp; Scale
+              {t("eyebrow")}
             </span>
             <h2
               id="canvas-sizes-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--page-foreground)]"
             >
-              Canvas{" "}
+              {t("titleStart")}{" "}
               <span className="font-[family-name:var(--font-italic)] text-[clamp(2.45rem,4.8vw,3.9rem)] font-bold text-[var(--page-accent)]">
-                sizes
+                {t("titleItalic")}
               </span>{" "}
-              in proportion.
             </h2>
           </div>
 
@@ -163,18 +164,18 @@ export function CanvasSizesCarousel({
                 <h3 className="font-[family-name:var(--font-sans)] text-lg font-bold tracking-[-0.01em] text-[var(--page-foreground)]">
                   {item.dimensions}
                 </h3>
-              </div> 
-          
+              </div>
+
               {/* Տեղադրման խորհուրդ */}
               <p className="mt-2 flex-1 font-[family-name:var(--font-sans)] text-xs leading-[1.65] text-[var(--page-muted)] sm:text-sm">
                 {item.placementHint}
               </p>
 
-               {/* Գների բլոկ */}
+              {/* Գների բլոկ */}
               <div className="mt-0.5 rounded-xl border border-[var(--page-accent)]/25 bg-[var(--page-accent-soft)]/50 p-3.5">
                 <div className="flex items-center justify-between gap-3 py-1">
                   <span className="font-[family-name:var(--font-sans)] text-xs font-semibold text-[var(--page-foreground)]/80">
-                    Սինթետիկ
+                    {t("syntheticPriceLabel")}
                   </span>
                   <span className="font-[family-name:var(--font-sans)] text-sm font-extrabold text-[var(--page-foreground)] sm:text-[15px]">
                     {item.syntheticPrice ?? "—"}
@@ -185,7 +186,7 @@ export function CanvasSizesCarousel({
 
                 <div className="flex items-center justify-between gap-3 py-1">
                   <span className="font-[family-name:var(--font-sans)] text-xs font-semibold text-[var(--page-foreground)]/80">
-                    100% բամբակյա
+                    {t("cottonPriceLabel")}
                   </span>
                   <span className="font-[family-name:var(--font-sans)] text-base font-extrabold text-[var(--page-accent)] sm:text-[17px]">
                     {item.cottonPrice ?? "—"}
@@ -205,11 +206,10 @@ export function CanvasSizesCarousel({
               type="button"
               onClick={() => scrollToPage(pageIdx)}
               aria-label={`Go to page ${pageIdx + 1}`}
-              className={`h-2.5 rounded-full transition-all ${
-                pageIdx === currentPage
+              className={`h-2.5 rounded-full transition-all ${pageIdx === currentPage
                   ? "w-7 bg-[var(--page-accent)]"
                   : "w-2.5 bg-[var(--page-border)]"
-              }`}
+                }`}
             />
           ))}
         </div>

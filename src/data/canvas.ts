@@ -1,3 +1,13 @@
+
+export type CanvasSizeItem = {
+  id: string;
+  syntheticPrice: string | null;
+  cottonPrice: string | null;
+  dimensions: string;
+  ratioClass: string;
+  placementHint: string;
+};
+ 
 export const DEFAULT_CANVAS_SIZES: CanvasSizeItem[] = [
   {
     id: "size-20x30",

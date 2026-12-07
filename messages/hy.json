@@ -67,15 +67,13 @@
       }
     }
   },
-  "CanvasSizes": {
-    "eyebrow": "Proportions & Scale",
-    "titleStart": "Canvas",
-    "titleItalic": "sizes",
-    "titleEnd": "in proportion.",
-    "previousLabel": "Previous canvas size",
-    "nextLabel": "Next canvas size",
-    "activeBadge": "Active"
-  },
+ "CanvasSizes": {
+  "eyebrow": "ըստ մասշտաբի",
+  "titleStart": "Կտավի",
+  "titleItalic": "չափսեր",
+  "syntheticPriceLabel": "Սինթետիկ",
+  "cottonPriceLabel": "100% բամբակյա"
+},
   "Feedbacks": {
     "eyebrow": "12K+ Happy Prints",
     "titleStart": "Client",

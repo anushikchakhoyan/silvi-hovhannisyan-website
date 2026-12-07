@@ -71,10 +71,8 @@
     "eyebrow": "Proportions & Scale",
     "titleStart": "Canvas",
     "titleItalic": "sizes",
-    "titleEnd": "in proportion.",
-    "previousLabel": "Previous canvas size",
-    "nextLabel": "Next canvas size",
-    "activeBadge": "Active"
+    "syntheticPriceLabel": "Synthetic Canvas",
+    "cottonPriceLabel": "100% Cotton Canvas"
   },
   "Feedbacks": {
     "eyebrow": "12K+ Happy Prints",
