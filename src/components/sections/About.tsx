@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { AppImage } from "../ui/AppImage";
 
 type AboutSectionProps = {
   eyebrow?: string;
@@ -98,7 +98,7 @@ export function About({
         <div className="lg:col-span-6">
           <figure className="overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4 sm:p-6 shadow-xs">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--page-accent-soft)]">
-              <Image
+              <AppImage
                 src={previewImageSrc}
                 alt={previewImageAlt}
                 fill

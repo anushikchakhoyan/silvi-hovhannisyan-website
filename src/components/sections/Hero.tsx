@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import { AppImage } from "../ui/AppImage";
 
 export function Hero() {
   const t = useTranslations("Hero");
@@ -10,7 +10,7 @@ export function Hero() {
       className="relative w-full min-h-[calc(100svh-var(--header-height))] overflow-hidden bg-[var(--page-foreground)]"
     >
       <div className="relative min-h-[calc(100svh-var(--header-height))] w-full">
-        <Image
+        <AppImage
           src="/images/hero-cover.avif"
           alt={t("imageAlt")}
           fill
@@ -18,7 +18,6 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[var(--hero-overlay-red)] mix-blend-multiply"

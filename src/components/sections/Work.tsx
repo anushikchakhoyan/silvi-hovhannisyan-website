@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FaArrowUpRightFromSquare, FaInstagram, FaPlay } from "react-icons/fa6";
+
 import { CONTACT_DATA } from "@/data/contact";
 import { INSTAGRAM_REELS } from "@/data/reels";
+import { AppImage } from "../ui/AppImage";
 
 export function Work() {
   const t = useTranslations("InstagramReels");
@@ -77,7 +78,7 @@ export function Work() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <Image
+                  <AppImage
                     src={reel.coverImage}
                     alt={title}
                     fill
