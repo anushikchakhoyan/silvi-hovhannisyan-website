@@ -5,15 +5,10 @@ const withNextIntl = createNextIntlPlugin(
   "./src/i18n/request.ts"
 );
 
-const repositoryName = "silvi-hovhannisyan-website";
-
 const nextConfig: NextConfig = {
   output: "export",
 
-  basePath:
-    process.env.NODE_ENV === "production"
-      ? `/${repositoryName}`
-      : "",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
 
   images: {
     unoptimized: true,

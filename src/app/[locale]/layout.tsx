@@ -44,7 +44,10 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   "https://anushikchakhoyan.github.io";
 
-const BASE_PATH = "/silvi-hovhannisyan-website";
+const BASE_PATH = (
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  "/silvi-hovhannisyan-website"
+).replace(/\/$/, "");
 
 
 export async function generateMetadata({
