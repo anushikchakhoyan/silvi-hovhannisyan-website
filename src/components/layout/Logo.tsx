@@ -1,5 +1,7 @@
+import { AppImage } from "../ui/AppImage";
+
 export function Logo() {
   return (
-    <img src="/images/logo.png" alt="Ktav Logo" className="h-12 w-12" />
+    <AppImage src="/images/logo.png" alt="Ktav Logo" className="h-12 w-12" />
   );
 }
