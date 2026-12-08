@@ -40,15 +40,17 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://anushikchakhoyan.github.io";
-
 const BASE_PATH = (
   process.env.NEXT_PUBLIC_BASE_PATH ??
   "/silvi-hovhannisyan-website"
 ).replace(/\/$/, "");
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://anushikchakhoyan.github.io"
+).replace(/\/$/, "");
+
+const SITE_BASE_URL = `${SITE_URL}${BASE_PATH}`;
 
 export async function generateMetadata({
   params,
@@ -71,25 +73,27 @@ export async function generateMetadata({
   const title = t("title");
   const description = t("description");
 
-  const localeUrl = `${BASE_PATH}/${locale}/`;
+  const localeUrl = `${SITE_BASE_URL}/${locale}/`;
+  const ogImageUrl = `${SITE_BASE_URL}/og-image.png`;
+  const faviconUrl = `${SITE_BASE_URL}/favicon.ico`;
 
   return {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL(SITE_BASE_URL),
     title: {
-      default: `${title}`,
+      default: title,
       template: `%s | ${title}`,
     },
     description,
     icons: {
-      icon: `${BASE_PATH}/favicon.ico`,
-      shortcut: `${BASE_PATH}/favicon.ico`,
+      icon: faviconUrl,
+      shortcut: faviconUrl,
     },
     alternates: {
       canonical: localeUrl,
       languages: {
-        en: `${BASE_PATH}/en/`,
-        hy: `${BASE_PATH}/hy/`,
-        "x-default": `${BASE_PATH}/hy/`,
+        en: `${SITE_BASE_URL}/en/`,
+        hy: `${SITE_BASE_URL}/hy/`,
+        "x-default": `${SITE_BASE_URL}/hy/`,
       },
     },
     openGraph: {
@@ -101,18 +105,19 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/og-image.png",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: t("title"),
+          alt: title,
         },
       ],
     },
+
     twitter: {
       card: "summary_large_image",
-      title: title,
-      description: description,
-      images: ["/og-image.png"],
+      title,
+      description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -131,24 +136,22 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
    if (!hasLocale(routing.locales, locale)) {
-        notFound();
-    }
+      notFound();
+  }
 
-    setRequestLocale(locale);
+  setRequestLocale(locale);
 
   const messages = await getMessages();
 
   return (
     <html
       lang={locale}
-      suppressHydrationWarning 
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${plusJakartaSans.variable} ${luckiestGuy.variable} ${dancingScript.variable}`}
     >
       <body>
-        <NextIntlClientProvider
-          messages={messages}
-        >
+        <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
       </body>
