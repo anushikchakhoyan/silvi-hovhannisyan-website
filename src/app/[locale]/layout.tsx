@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
   getTranslations,
@@ -46,9 +46,6 @@ const SITE_URL =
 
 const BASE_PATH = "/silvi-hovhannisyan-website";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({
   params,
@@ -75,19 +72,15 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-
     title: {
-      default: `${title} — Bespoke Art & Fine Canvas Printing`,
+      default: `${title}`,
       template: `%s | ${title}`,
     },
-
     description,
-
     icons: {
       icon: `${BASE_PATH}/favicon.ico`,
       shortcut: `${BASE_PATH}/favicon.ico`,
     },
-
     alternates: {
       canonical: localeUrl,
       languages: {
@@ -96,7 +89,6 @@ export async function generateMetadata({
         "x-default": `${BASE_PATH}/hy/`,
       },
     },
-
     openGraph: {
       title,
       description,
@@ -104,8 +96,26 @@ export async function generateMetadata({
       siteName: title,
       locale: locale === "hy" ? "hy_AM" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: t("title"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: description,
+      images: ["/og-image.png"],
     },
   };
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({
@@ -117,24 +127,23 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as "en" | "hy")) {
-    notFound();
-  }
+   if (!hasLocale(routing.locales, locale)) {
+        notFound();
+    }
 
-  // Required for static rendering with next-intl.
-  setRequestLocale(locale);
+    setRequestLocale(locale);
 
   const messages = await getMessages();
 
   return (
     <html
       lang={locale}
+      suppressHydrationWarning 
+      data-scroll-behavior="smooth"
       className={`${plusJakartaSans.variable} ${luckiestGuy.variable} ${dancingScript.variable}`}
-      data-scribe-recorder-ready="true"
     >
       <body>
         <NextIntlClientProvider
-          locale={locale}
           messages={messages}
         >
           {children}

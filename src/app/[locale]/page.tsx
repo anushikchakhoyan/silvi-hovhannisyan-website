@@ -9,8 +9,9 @@ import { Feedbacks } from "@/components/sections/Feedback";
 import { FAQ } from "@/components/sections/FAQ";
 import { Work } from "@/components/sections/Work";
 
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { notFound } from "next/navigation";
 
 export default async function HomePage({
   params,
@@ -20,17 +21,14 @@ export default async function HomePage({
   const { locale } = await params;
 
   if (!routing.locales.includes(locale as "en" | "hy")) {
-    return null;
+    notFound();
   }
 
-  // Must run before any next-intl translation functions
   setRequestLocale(locale);
 
-  const t = await getTranslations("HomePage");
-
   return (
-    <>
-      <Hero title="BESPOKE ART" />
+    <main>
+      <Hero />
       <Header />
       <main>
         <EditorialBanner />
@@ -42,6 +40,6 @@ export default async function HomePage({
         <Contact />
       </main>
       <Footer />
-    </>
+    </main>
   );
 }

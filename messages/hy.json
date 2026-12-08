@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Ktav",
-    "description": "Bespoke art and fine canvas printing designed for calm, expressive interiors."
+    "title": "Կտավներ",
+    "description": "Կտավների տպագրություն՝ ճշգրիտ և գեղեցիկ, անվճար փաթեթավորմամբ և առաքմամբ։"
   },
   "Navigation": {
     "about": "Մեր մասին",
@@ -20,8 +20,8 @@
     "contactHint": "Telegram, WhatsApp, Viber և ուղիղ կապ"
   },
   "Hero": {
-    "title": "BESPOKE ART",
-    "imageAlt": "Framed canvas artworks arranged on a gallery wall"
+    "title": "Կտավներ",
+    "imageAlt": "Կտավային տպագրություն՝ ճշգրիտ և գեղեցիկ"
   },
   "EditorialBanner": {
     "eyebrow": "crafted to last",

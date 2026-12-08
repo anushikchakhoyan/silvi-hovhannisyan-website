@@ -1,16 +1,9 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
-type HeroProps = {
-  title?: string;
-  imageSrc?: string;
-  imageAlt?: string;
-};
-
-export function Hero({
-  title = "BESPOKE ART",
-  imageSrc = "/images/hero-cover.avif",
-  imageAlt = "Framed canvas artworks arranged on a gallery wall",
-}: HeroProps) {
+export function Hero() {
+  const t = useTranslations("Hero");
+  
   return (
     <section
       aria-label="Hero"
@@ -18,8 +11,8 @@ export function Hero({
     >
       <div className="relative min-h-[calc(100svh-var(--header-height))] w-full">
         <Image
-          src={imageSrc}
-          alt={imageAlt}
+          src="/images/hero-cover.avif"
+          alt={t("imageAlt")}
           fill
           priority
           sizes="100vw"
@@ -36,7 +29,7 @@ export function Hero({
         />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--header-height))] max-w-[var(--container-width)] flex-col items-center justify-center px-[var(--page-gutter)] text-center">
           <h1 className="max-w-[14ch] font-[family-name:var(--font-serif)] text-[var(--text-hero)] leading-[1.02] tracking-[0.04em] uppercase text-white drop-shadow-sm">
-            {title}
+            {t("title")}
           </h1>
         </div>
       </div>

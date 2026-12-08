@@ -19,38 +19,33 @@ export default function LanguageSwitcher() {
 
   return (
     <div
-      className="flex items-center gap-2 text-sm font-medium tracking-wide"
+      className="inline-flex items-center rounded-full border border-border/70 bg-background/70 p-1 backdrop-blur-sm"
       aria-label="Language selector"
     >
-      <button
-        type="button"
-        onClick={() => switchLocale("en")}
-        aria-current={locale === "en" ? "true" : undefined}
-        className={`transition-colors duration-200 ${
-          locale === "en"
-            ? "text-foreground"
-            : "text-muted hover:text-foreground"
-        }`}
-      >
-        EN
-      </button>
+      {(["en", "hy"] as const).map((lang) => {
+        const isActive = locale === lang;
 
-      <span aria-hidden="true" className="text-border">
-        /
-      </span>
-
-      <button
-        type="button"
-        onClick={() => switchLocale("hy")}
-        aria-current={locale === "hy" ? "true" : undefined}
-        className={`transition-colors duration-200 ${
-          locale === "hy"
-            ? "text-foreground"
-            : "text-muted hover:text-foreground"
-        }`}
-      >
-        HY
-      </button>
+        return (
+          <button
+            key={lang}
+            type="button"
+            onClick={() => switchLocale(lang)}
+            aria-current={isActive ? "true" : undefined}
+            className={`
+              min-w-10 rounded-full px-3 py-1.5
+              text-[11px] font-semibold tracking-[0.12em]
+              transition-all duration-300 ease-out
+              ${
+                isActive
+                  ? "bg-foreground text-background shadow-sm"
+                  : "text-muted hover:text-foreground"
+              }
+            `}
+          >
+            {lang.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }
