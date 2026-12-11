@@ -12,5 +12,5 @@ export function AppImage({ src, ...props }: AppImageProps) {
     ? src
     : `${BASE_PATH}${src.startsWith("/") ? src : `/${src}`}`;
 
-  return <Image src={imageSrc} {...props} />;
+  return <Image src={imageSrc} {...props} width={props.width} height={props.height} />;
 }
