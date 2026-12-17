@@ -6,6 +6,7 @@ import { FaArrowUpRightFromSquare, FaInstagram, FaPlay } from "react-icons/fa6";
 
 import { CONTACT_DATA } from "@/data/contact";
 import { INSTAGRAM_REELS } from "@/data/reels";
+import { AppVideo } from "../ui/AppVideo";
 
 export function Work() {
   const t = useTranslations("InstagramReels");
@@ -82,7 +83,7 @@ export function Work() {
                 key={reel.id}
                 className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-[var(--page-border)] bg-black shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[var(--page-accent)] sm:rounded-3xl"
               >
-                <video
+                <AppVideo
                   ref={(el) => {
                     videoRefs.current[reel.id] = el;
                   }}
