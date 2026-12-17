@@ -10,17 +10,12 @@ export function Header() {
   const t = useTranslations("Navigation");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleScrollToBottom = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleScrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-
-    const footerEl = document.getElementById("footer");
-    if (footerEl) {
-      footerEl.scrollIntoView({ behavior: "smooth", block: "end" });
-      return;
-    }
+    setIsMobileMenuOpen(false);
 
     window.scrollTo({
-      top: document.documentElement.scrollHeight,
+      top: 0,
       behavior: "smooth",
     });
   };
@@ -53,12 +48,12 @@ export function Header() {
             <span aria-hidden="true" className="block w-10" />
           </div>
 
-          {/* Կենտրոնական լոգո՝ սեղմելիս սահուն իջնում է ներքև */}
+          {/* Կենտրոնական լոգո՝ սեղմելիս սահուն բարձրանում է վերև */}
           <div className="flex justify-center">
             <Link
-              href="#footer"
-              onClick={handleScrollToBottom}
-              aria-label={t("scrollToBottom")}
+              href="#top"
+              onClick={handleScrollToTop}
+              aria-label={t("backToTop")}
               className="inline-flex items-center justify-center rounded-full focus:outline-none"
             >
               <Logo />
