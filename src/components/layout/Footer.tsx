@@ -6,7 +6,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 const PERSONAL_SITE = {
   name: "anunderline",
-  href: "https://anushui.dev",
+  href: "https://anushui.dev/hy/project-request",
 } as const;
 
 export default function Footer() {

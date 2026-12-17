@@ -69,14 +69,12 @@ export function Contact() {
               {t("titleStart")}{" "}
               <span className="font-[family-name:var(--font-italic)] text-[clamp(2.55rem,5.4vw,4.2rem)] font-bold text-white">
                 {t("titleItalic")}
-              </span>{" "}
-              {t("titleEnd")}
+              </span>
             </h2>
 
             <p className="mt-5 max-w-[52ch] font-[family-name:var(--font-sans)] text-sm leading-[1.7] text-white/95 sm:text-[var(--text-body)]">
               {t("description")}
             </p>
-
             <p className="mt-2.5 max-w-[52ch] font-[family-name:var(--font-sans)] text-xs leading-[1.6] text-white/85 sm:text-sm">
               {t("orderNote")}
             </p>

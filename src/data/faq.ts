@@ -5,9 +5,9 @@ export interface FaqItemConfig {
 }
 
 export const FAQ_ITEMS: readonly FaqItemConfig[] = [
-  { id: "faq-finishes", key: "finishes", defaultOpen: true },
+  { id: "faq-timeline", key: "timeline", defaultOpen: true },
+  { id: "faq-included", key: "included" },
   { id: "faq-shipping", key: "shipping" },
-  { id: "faq-quality", key: "quality" },
-  { id: "faq-sizes", key: "sizes" },
-  { id: "faq-order", key: "order" },
+  { id: "faq-finishes", key: "finishes" },
+  { id: "faq-payment", key: "payment" },
 ] as const;

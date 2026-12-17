@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Ktav",
-    "description": "Canvas printing - accurate and refined, with free packing and delivery."
+    "title": "Canvases",
+    "description": "Canvas printing — accurate and refined, with free packaging and delivery."
   },
   "Navigation": {
-    "about": "About",
+    "about": "About Us",
     "canvasSizes": "Canvas Sizes",
     "feedbacks": "Feedbacks",
     "contact": "Contact",
@@ -16,108 +16,81 @@
     "drawerSubtitle": "Choose a section",
     "aboutHint": "Our studio and printing craft",
     "canvasSizesHint": "Proportions and dimensions",
-    "feedbacksHint": "Client experiences and 5★ reviews",
+    "feedbacksHint": "Client experiences and 5★ ratings",
     "contactHint": "Telegram, WhatsApp, Viber and direct contact"
   },
   "Hero": {
     "title": "Canvases",
-    "imageAlt": "Framed canvas artworks arranged on a gallery wall"
+    "imageAlt": "Canvas printing — accurate and refined"
   },
   "EditorialBanner": {
-    "eyebrow": "crafted to last",
-    "titleStart": "Art that feels",
-    "titleItalic": "personal",
-    "titleEnd": "on every wall.",
-    "description": "Thoughtful compositions, custom canvas proportions, and archival print quality made for living spaces."
+    "eyebrow": "family, love & warmth",
+    "titleStart": "When gifting a canvas, you don't just give art, you give",
+    "titleItalic": "memories",
+    "titleEnd": "and emotions.",
+    "description": "Canvases are about family, love, and warmth, and in all our orders that love is most expressive ❤️"
   },
   "About": {
     "eyebrow": "About Ktav",
-    "titleStart": "Crafted for spaces that",
-    "titleItalic": "breathe",
-    "titleEnd": "character.",
-    "description": "We create bespoke art prints and fine canvas works tailored to real interiors. Every proportion, edge, and tone is calibrated so your walls feel intentional rather than crowded.",
-    "deliveryNote": "Free protective packing and delivery included.",
-    "previewImageAlt": "Framed canvas preview in a warm sunlit room",
-    "previewCaption": "Studio Preview · Archival Cotton Canvas",
+    "titleStart": "Canvases that",
+    "titleItalic": "tell",
+    "titleEnd": "your story.",
+    "description": "Every home has its own soul, and every family has its most precious moments. We don't just print images—we give your warmest memories a second life, turning them into canvases you'll smile at every day. Crisp colors, natural texture, and careful craftsmanship ensure every order carries the love it was chosen with.",
+    "deliveryNote": "Includes FREE gift packaging and postal delivery.",
+    "previewImageAlt": "Framed canvas preview in a warm, sunlit room",
+    "previewCaption": "High-Quality Canvases",
     "ctaLabel": "Explore Canvas Sizes"
   },
   "InstagramReels": {
-    "eyebrow": "Works in Motion",
-    "titleStart": "Our prints",
+    "eyebrow": "Real Works",
+    "titleStart": "Our canvases with",
     "titleItalic": "emotions",
-    "description": "Watch print texture, framing details, and finished canvases inside real spaces on our Instagram Reels.",
+    "description": "Watch the printing process, canvas texture, and finished works on our Instagram Reels.",
     "followButton": "@ktav.armenia",
     "watchLabel": "Watch on Instagram",
     "items": {
       "reel1": {
-        "meta": "100% Cotton",
-        "title": "Rich tones and natural canvas grain in daylight"
+        "meta": "Birthday Gift",
+        "title": "Hakob prepared a small gift for Mr. Tsarukyan's birthday"
       },
       "reel2": {
-        "meta": "Studio Process",
-        "title": "From high-resolution artwork to stretched canvas"
+        "meta": "Custom Sizes",
+        "title": "The largest possible canvas sizes"
       },
       "reel3": {
-        "meta": "Interior Scale",
-        "title": "Choosing balanced proportions for a living space"
+        "meta": "Bloggers",
+        "title": "Bloggers' choice on canvas design and quality"
       },
       "reel4": {
-        "meta": "Safe Delivery",
-        "title": "Complimentary protective packing from Gyumri"
+        "meta": "Packaging & Delivery",
+        "title": "Free packaging and delivery from Gyumri to your home"
       }
     }
   },
   "CanvasSizes": {
-    "eyebrow": "Proportions & Scale",
+    "eyebrow": "by scale",
     "titleStart": "Canvas",
     "titleItalic": "sizes",
-    "syntheticPriceLabel": "Synthetic Canvas",
-    "cottonPriceLabel": "100% Cotton Canvas"
+    "syntheticPriceLabel": "Synthetic",
+    "cottonPriceLabel": "100% cotton"
   },
   "Feedbacks": {
-    "eyebrow": "12K+ Happy Prints",
+    "eyebrow": "12K+ orders",
     "titleStart": "Client",
-    "titleItalic": "Experiences",
-    "titleEnd": "",
+    "titleItalic": "reviews",
     "actionLabel": "Start a Chat",
-    "starsAriaLabel": "5 out of 5 stars",
-    "items": {
-      "fb1": {
-        "quote": "Outstanding canvas tones and crisp print detail",
-        "handle": "@narek_studio"
-      },
-      "fb2": {
-        "quote": "Fast, thoughtful sizing guidance from start to finish",
-        "handle": "@mariam_interiors"
-      },
-      "fb3": {
-        "quote": "Consistently clean framing and warm paper feel!!",
-        "handle": "@tatev_home"
-      },
-      "fb4": {
-        "quote": "Exceeded expectations on our living room wall",
-        "handle": "@david_arch"
-      },
-      "fb5": {
-        "quote": "Sleek proportions, effortless delivery experience",
-        "handle": "@ani_design"
-      },
-      "fb6": {
-        "quote": "Print quality that speaks volumes in daylight",
-        "handle": "@armen_gallery"
-      }
-    }
+    "screenshotAlt": "Feedback screenshot from users",
+    "closeLabel": "Close"
   },
   "Contact": {
-    "eyebrow": "Get in touch",
-    "titleStart": "Start a",
-    "titleItalic": "conversation",
-    "titleEnd": "with Ktav.",
-    "description": "You can send your artwork through any of the listed options so the quality stays intact.",
-    "orderNote": "Once you send it, please specify your chosen canvas size and print finish (synthetic / 100% cotton).",
+    "eyebrow": "Contact Us",
+    "titleStart": "Let's start",
+    "titleItalic": "chatting",
+    "description": "You can send your photo through any of the listed options so the quality stays intact.",
+    "orderNote": "Once you send it, please specify your chosen canvas size and print type (synthetic / 100% cotton).",
     "addressTitle": "ADDRESS",
     "addressCity": "Gyumri, Armenia",
-    "addressShippingNote": "Free packing and delivery",
+    "addressShippingNote": "Free packaging and delivery",
     "mapsLabel": "MAP",
     "contactsTitle": "PHONE",
     "emailTitle": "EMAIL",
@@ -135,31 +108,31 @@
     "titleEnd": "for every step.",
     "description": "Here we have gathered key answers about canvas types, delivery, quality, and placing an order.",
     "items": {
-      "finishes": {
-        "question": "Which print finishes are available (synthetic / 100% cotton)?",
-        "answer": "We print on both synthetic canvas for durable, crisp colors and 100% cotton canvas for a more natural, warm, and classic artistic texture."
+      "timeline": {
+        "question": "How many days does it take to make the canvases?",
+        "answer": "Canvases are made within 1-2 days."
+      },
+      "included": {
+        "question": "What does the price include?",
+        "answer": "The price includes FREE gift packaging and postal delivery."
       },
       "shipping": {
-        "question": "Are delivery and packing paid or free?",
-        "answer": "Protective packing and delivery are free throughout the journey from our studio (Gyumri, Armenia) to safe arrival."
+        "question": "What delivery options do you have?",
+        "answer": "In Yerevan we have 2 EXPRESS delivery options: we send to the back of Rossia Mall at any time you choose (cost: 1000 AMD) or deliver to your door / any address you specify (cost: 2000 AMD). Please also note that postal delivery is FREE and will reach you in 2-4 business days."
       },
-      "quality": {
-        "question": "How can I preserve image quality when sending?",
-        "answer": "To avoid losing quality, we recommend sending the original high-resolution file uncompressed via email or messengers as a file/document."
+      "finishes": {
+        "question": "What is the difference between cotton and synthetic canvases?",
+        "answer": "The price difference is related to the printing equipment used. There is no visible difference on the outside—both print in vibrant colors—however, the synthetic option starts to fade after a few years, while the cotton option does not fade."
       },
-      "sizes": {
-        "question": "Can we choose custom or standard canvas sizes?",
-        "answer": "Yes, you can choose from our suggested proportions or specify a size that fits your space right after sending the image."
-      },
-      "order": {
-        "question": "How do I place an order?",
-        "answer": "Send your artwork via WhatsApp, Telegram, Viber, or email and specify your chosen canvas size and print type (synthetic or 100% cotton)."
+      "payment": {
+        "question": "Could you share the payment terms?",
+        "answer": "Payment is made in advance to confirm and print the order (Ineco Bank, ID Bank, Idram)."
       }
     }
   },
   "Footer": {
     "slogan": "Printing that expresses your interior's style",
-    "tagline": "Custom canvas printing — accurate and refined, with free packing and delivery.",
+    "tagline": "Custom canvas printing — accurate and refined, with free packaging and delivery.",
     "columns": {
       "sections": "Sections",
       "finishes": "Canvases",

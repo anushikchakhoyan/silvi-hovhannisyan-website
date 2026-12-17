@@ -1,19 +1,8 @@
-import Link from "next/link";
-import { AppImage } from "../ui/AppImage";
+"use client";
 
-type AboutSectionProps = {
-  eyebrow?: string;
-  titleStart?: string;
-  titleItalic?: string;
-  titleEnd?: string;
-  description?: string;
-  deliveryNote?: string;
-  previewImageSrc?: string;
-  previewImageAlt?: string;
-  previewCaption?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-};
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { AppImage } from "../ui/AppImage";
 
 function DeliveryIcon() {
   return (
@@ -35,19 +24,9 @@ function DeliveryIcon() {
   );
 }
 
-export function About({
-  eyebrow = "About Ktav",
-  titleStart = "Crafted for spaces that",
-  titleItalic = "breathe",
-  titleEnd = "character.",
-  description = "We create bespoke art prints and fine canvas works tailored to real interiors. Every proportion, edge, and tone is calibrated so your walls feel intentional rather than crowded.",
-  deliveryNote = "Free protective packing and delivery included.",
-  previewImageSrc = "/images/about-preview.avif",
-  previewImageAlt = "Framed canvas preview in a warm sunlit room",
-  previewCaption = "Studio Preview · Archival Cotton Canvas",
-  ctaLabel = "Explore Canvas Sizes",
-  ctaHref = "#canvas-sizes",
-}: AboutSectionProps) {
+export function About() {
+  const t = useTranslations("About");
+
   return (
     <section
       id="about"
@@ -58,22 +37,22 @@ export function About({
         {/* Ձախ մաս՝ տեքստային բովանդակություն */}
         <div className="lg:col-span-6">
           <span className="mb-3 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
-            {eyebrow}
+            {t("eyebrow")}
           </span>
 
           <h2
             id="about-heading"
             className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--page-foreground)]"
           >
-            {titleStart}{" "}
+            {t("titleStart")}{" "}
             <span className="font-[family-name:var(--font-italic)] text-[clamp(2.45rem,4.8vw,3.9rem)] font-bold text-[var(--page-accent)]">
-              {titleItalic}
+              {t("titleItalic")}
             </span>{" "}
-            {titleEnd}
+            {t("titleEnd")}
           </h2>
 
           <p className="mt-6 max-w-[52ch] font-[family-name:var(--font-sans)] text-[var(--text-body)] leading-[1.7] text-[var(--page-muted)]">
-            {description}
+            {t("description")}
           </p>
 
           {/* Առաքման իկոնկայով նշում՝ նկարագրության տակ */}
@@ -81,15 +60,15 @@ export function About({
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--page-accent-soft)] text-[var(--page-accent)]">
               <DeliveryIcon />
             </span>
-            <span>{deliveryNote}</span>
+            <span>{t("deliveryNote")}</span>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
-              href={ctaHref}
+              href="#canvas-sizes"
               className="inline-flex items-center justify-center rounded-full bg-[var(--page-accent)] px-6 py-3 text-[var(--text-small)] font-semibold tracking-[0.04em] text-white transition-colors hover:bg-[var(--page-accent-hover)]"
             >
-              {ctaLabel}
+              {t("ctaLabel")}
             </Link>
           </div>
         </div>
@@ -97,19 +76,20 @@ export function About({
         {/* Աջ մաս՝ կտավի նախադիտման (Preview) քարտ */}
         <div className="lg:col-span-6">
           <figure className="overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4 sm:p-6 shadow-xs">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--page-accent-soft)]">
+            <div className="overflow-hidden rounded-xl bg-[var(--page-accent-soft)]">
               <AppImage
-                src={previewImageSrc}
-                alt={previewImageAlt}
-                fill
+                src="/images/about-cover.png"
+                alt={t("previewImageAlt")}
+                width={1200}
+                height={700}
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center"
+                className="h-auto w-full object-contain"
               />
             </div>
 
             <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--page-border)] pt-3.5 text-[var(--text-small)]">
               <span className="font-medium text-[var(--page-foreground)]">
-                {previewCaption}
+                {t("previewCaption")}
               </span>
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--page-accent)]" />
             </figcaption>

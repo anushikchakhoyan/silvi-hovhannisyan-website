@@ -11,9 +11,9 @@ export const CONTACT_DATA: ContactProps = {
   phone: "+(374) 93416145",
   whatsappPhone: "093416145",
   viberPhone: "093416145",
-  telegramUsername: "ktavner",
+  telegramUsername: "093416145",
   email: "ktavner.printing@mail.ru",
-  instagramUrl: "ktav.armenia"
+  instagramUrl: "https://www.instagram.com/ktav.armenia/"
 } as const;
 
 export type SocialChannel = {

@@ -24,22 +24,22 @@
     "imageAlt": "Կտավային տպագրություն՝ ճշգրիտ և գեղեցիկ"
   },
   "EditorialBanner": {
-    "eyebrow": "crafted to last",
-    "titleStart": "Art that feels",
-    "titleItalic": "personal",
-    "titleEnd": "on every wall.",
-    "description": "Thoughtful compositions, custom canvas proportions, and archival print quality made for living spaces."
+    "eyebrow": "ընտանիք, սեր ու ջերմություն",
+    "titleStart": "Կտավ նվիրելիս դուք ոչ միայն նկար եք նվիրում, այլ",
+    "titleItalic": "հիշողություններ",
+    "titleEnd": "և էմոցիաներ։",
+    "description": "Կտավները ընտանիքի, սիրո ու ջերմության մասին են, իսկ մեր բոլոր պատվերներում այդ սերը ամենաարտահայտիչն է ❤️"
   },
   "About": {
-    "eyebrow": "About Ktav",
-    "titleStart": "Crafted for spaces that",
-    "titleItalic": "breathe",
-    "titleEnd": "character.",
-    "description": "We create bespoke art prints and fine canvas works tailored to real interiors. Every proportion, edge, and tone is calibrated so your walls feel intentional rather than crowded.",
-    "deliveryNote": "Free protective packing and delivery included.",
-    "previewImageAlt": "Framed canvas preview in a warm sunlit room",
-    "previewCaption": "Studio Preview · Archival Cotton Canvas",
-    "ctaLabel": "Explore Canvas Sizes"
+    "eyebrow": "Կտավի մասին",
+    "titleStart": "Կտավներ, որոնք",
+    "titleItalic": "պատմում են",
+    "titleEnd": "Ձեր պատմությունը։",
+    "description": "Ամեն տուն ունի իր ոգին, իսկ ամեն ընտանիք՝ իր թանկ պահերը։ Մենք պարզապես նկարներ չենք տպում․ մենք Ձեր ամենաջերմ հիշողություններին տալիս ենք երկրորդ կյանք՝ վերածելով դրանք կտավի, որին ամեն օր ժպիտով եք նայելու։ Հստակ գույներ, բնական ֆակտուրա և մանրակրկիտ աշխատանք, որպեսզի յուրաքանչյուր պատվեր իր մեջ կրի այն սերը, որով ընտրվել է։",
+    "deliveryNote": "Ներառում է ԱՆՎՃԱՐ նվերային փաթեթավորում և փոստային առաքում։",
+    "previewImageAlt": "Շրջանակված կտավի նախադիտում ջերմ, արևոտ սենյակում",
+    "previewCaption": "Բարձրորակ կտավներ",
+    "ctaLabel": "Տեսնել կտավի չափսերը"
   },
   "InstagramReels": {
     "eyebrow": "Իրական աշխատանքներ",
@@ -50,69 +50,42 @@
     "watchLabel": "Դիտել Instagram-ում",
     "items": {
       "reel1": {
-        "meta": "100% բամբակյա",
-        "title": "Գույների խորությունն ու բնական ֆակտուրան ցերեկային լույսի ներքո"
+        "meta": "Ծննդյան նվեր",
+        "title": "Հակոբը փոքրիկ նվեր էր պատրաստել Պարոն Ծառուկյանի ծննդյան առթիվ"
       },
       "reel2": {
-        "meta": "Տպագրության ընթացք",
-        "title": "Ինչպես է թվային պատկերը վերածվում պատրաստի կտավի"
+        "meta": "Անհատական չափսեր",
+        "title": "Հնարավոր ամենամեծ չափսով կտավները"
       },
       "reel3": {
-        "meta": "Ինտերիերի համադրում",
-        "title": "Ճիշտ համամասնությունների ընտրություն հյուրասենյակի համար"
+        "meta": "Բլոգերներ",
+        "title": "Բլոգերների ընտրությունը՝ կտավների ձևավորման և որակի շուրջ"
       },
       "reel4": {
-        "meta": "Փաթեթավորում",
-        "title": "Անվճար փաթեթավորում Գյումրիից դեպի Ձեր տուն"
+        "meta": "Փաթեթավորում և առաքում",
+        "title": "Անվճար փաթեթավորում և առաքում Գյումրիից դեպի Ձեր տուն"
       }
     }
   },
- "CanvasSizes": {
-  "eyebrow": "ըստ մասշտաբի",
-  "titleStart": "Կտավի",
-  "titleItalic": "չափսեր",
-  "syntheticPriceLabel": "Սինթետիկ",
-  "cottonPriceLabel": "100% բամբակյա"
-},
+  "CanvasSizes": {
+    "eyebrow": "ըստ մասշտաբի",
+    "titleStart": "Կտավի",
+    "titleItalic": "չափսերը",
+    "syntheticPriceLabel": "Սինթետիկ",
+    "cottonPriceLabel": "100% բամբակյա"
+  },
   "Feedbacks": {
-    "eyebrow": "12K+ Happy Prints",
-    "titleStart": "Client",
-    "titleItalic": "Experiences",
-    "titleEnd": "",
-    "actionLabel": "Start a Chat",
-    "starsAriaLabel": "5 out of 5 stars",
-    "items": {
-      "fb1": {
-        "quote": "Outstanding canvas tones and crisp print detail",
-        "handle": "@narek_studio"
-      },
-      "fb2": {
-        "quote": "Fast, thoughtful sizing guidance from start to finish",
-        "handle": "@mariam_interiors"
-      },
-      "fb3": {
-        "quote": "Consistently clean framing and warm paper feel!!",
-        "handle": "@tatev_home"
-      },
-      "fb4": {
-        "quote": "Exceeded expectations on our living room wall",
-        "handle": "@david_arch"
-      },
-      "fb5": {
-        "quote": "Sleek proportions, effortless delivery experience",
-        "handle": "@ani_design"
-      },
-      "fb6": {
-        "quote": "Print quality that speaks volumes in daylight",
-        "handle": "@armen_gallery"
-      }
-    }
+    "eyebrow": "12K+ պատվերներ",
+    "titleStart": "Հաճախորդների",
+    "titleItalic": "կարծիքները",
+    "actionLabel": "Սկսել զրույցը",
+    "screenshotAlt": "Օգտատերերի արձագանքի սքրինշոթ",
+    "closeLabel": "Փակել"
   },
   "Contact": {
     "eyebrow": "Կապ մեզ հետ",
-    "titleStart": "Սկսեք",
-    "titleItalic": "զրույցը",
-    "titleEnd": "Ktav-ի հետ։",
+    "titleStart": "Սկսենք",
+    "titleItalic": "զրուցել",
     "description": "Նկարը կարող եք ուղարկել նշված տարբերակներից որևէ մեկին, որպեսզի որակը պահպանվի։",
     "orderNote": "Ուղարկելուց հետո խնդրում ենք նշել Ձեր ընտրած կտավի չափսը և տպագրման տեսակը (սինթետիկ / 100% բամբակյա)։",
     "addressTitle": "ՀԱՍՑԵ",
@@ -135,25 +108,25 @@
     "titleEnd": "յուրաքանչյուր քայլի համար։",
     "description": "Այստեղ հավաքել ենք հիմնական հարցերը՝ կտավի տեսակների, առաքման, որակի և պատվերի ձևակերպման մասին։",
     "items": {
-      "finishes": {
-        "question": "Ո՞ր տպագրման տեսակներն են հասանելի (սինթետիկ / 100% բամբակյա)։",
-        "answer": "Տպագրում ենք ինչպես սինթետիկ կտավի վրա՝ դիմացկուն ու հստակ գույների համար, այնպես էլ 100% բամբակյա կտավի վրա՝ ավելի բնական, ջերմ և դասական գեղարվեստական ֆակտուրայի համար։"
+      "timeline": {
+        "question": "Քանի՞ օրում են պատրաստվում կտավները։",
+        "answer": "Կտավները պատրաստվում են 1-2 օրվա ընթացքում։"
+      },
+      "included": {
+        "question": "Արժեքը ի՞նչ է ներառում։",
+        "answer": "Արժեքը ներառում է ԱՆՎՃԱՐ նվերային փաթեթավորում և փոստային առաքում։"
       },
       "shipping": {
-        "question": "Առաքումն ու փաթեթավորումը վճարովի՞ են, թե՞ անվճար։",
-        "answer": "Պաշտպանիչ փաթեթավորումը և առաքումը անվճար են՝ մեր ստուդիայից (Գյումրի, Հայաստան) ապահով տեղ հասցնելու ամբողջ ընթացքում։"
+        "question": "Առաքման ի՞նչ տարբերակներ ունե՞ք։",
+        "answer": "Երևանում ԱՐԱԳ առաքման 2 տարբերակ ունենք՝ ուղարկում ենք Ռոսիա մոլի հետնամաս Ձեր ցանկացած ժամին (արժեքը՝ 1000 դրամ) կամ ուղարկում ենք մինչև տուն / Ձեր նշած հասցեով (արժեքը՝ 2000 դրամ)։ Հիշեցնենք նաև, որ փոստային առաքումը ԱՆՎՃԱՐ է և Ձեզ կհասնի 2-4 աշխ. օրում։"
       },
-      "quality": {
-        "question": "Ինչպե՞ս պահպանել նկարի որակը ուղարկելիս։",
-        "answer": "Որակը չկորցնելու համար խորհուրդ ենք տալիս ուղարկել բնօրինակ բարձր լուծաչափով ֆայլը՝ առանց սեղմման, էլ․ փոստով կամ մեսենջերներով՝ որպես ֆայլ/փաստաթուղթ։"
+      "finishes": {
+        "question": "Ո՞րն է բամբակյա և սինթետիկ կտավների տարբերությունը։",
+        "answer": "Արժեքի տարբերությունը կապված է տպագրվող սարքավորման հետ։ Արտաքնապես տարբերություն չի նկատվում՝ երկուսն էլ տպագրվում են վառ գույներով, սակայն սինթետիկ տարբերակը սկսում է գունաթափվել տարիներ անց, իսկ բամբակյա տարբերակը՝ չի գունաթափվում։"
       },
-      "sizes": {
-        "question": "Կարո՞ղ ենք ընտրել անհատական կամ ստանդարտ կտավի չափսեր։",
-        "answer": "Այո, կարող եք ընտրել մեր առաջարկած համամասնություններից կամ նշել Ձեր տարածքին համապատասխան չափսը՝ նկարն ուղարկելուց անմիջապես հետո։"
-      },
-      "order": {
-        "question": "Ինչպե՞ս ձևակերպել պատվերը։",
-        "answer": "Ուղարկեք Ձեր նկարը WhatsApp-ով, Telegram-ով, Viber-ով կամ էլ․ փոստով և նշեք ընտրած կտավի չափսը ու տպագրման տեսակը (սինթետիկ կամ 100% բամբակյա)։"
+      "payment": {
+        "question": "Վճարման պայմանները կներկայացնե՞ք։",
+        "answer": "Վճարումը կատարվում է նախապես՝ պատվերը հաստատելու և տպագրելու համար (Ineco Bank, ID Bank, Idram)։"
       }
     }
   },
