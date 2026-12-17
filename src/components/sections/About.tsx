@@ -45,7 +45,7 @@ export function About() {
           <figure className="overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4 sm:p-5 shadow-xs">
             <div className="overflow-hidden rounded-xl border border-[var(--page-border)] bg-[var(--page-background)]">
               <AppImage
-                src="/assets/images/about-cover.jpg"
+                src="/assets/images/about-cover.PNG"
                 alt={t("previewImageAlt")}
                 width={1200}
                 height={700}
