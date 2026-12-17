@@ -31,15 +31,14 @@
     "description": "Canvases are about family, love, and warmth, and in all our orders that love is most expressive ❤️"
   },
   "About": {
-    "eyebrow": "About Ktav",
-    "titleStart": "Canvases that",
-    "titleItalic": "tell",
-    "titleEnd": "your story.",
-    "description": "Every home has its own soul, and every family has its most precious moments. We don't just print images—we give your warmest memories a second life, turning them into canvases you'll smile at every day. Crisp colors, natural texture, and careful craftsmanship ensure every order carries the love it was chosen with.",
-    "deliveryNote": "Includes FREE gift packaging and postal delivery.",
-    "previewImageAlt": "Framed canvas preview in a warm, sunlit room",
-    "previewCaption": "High-Quality Canvases",
-    "ctaLabel": "Explore Canvas Sizes"
+    "title": "About Us",
+    "p1": "Canvases are crafted within 1–2 days and delivered anywhere in Armenia for FREE (postal delivery).",
+    "p2": "Each canvas is stretched onto an internal stretcher frame so you can hang it on the wall right away upon arrival. Gift wrapping makes your order even more special and memorable.",
+    "p3": "P.S. In addition to standard sizes, we craft custom dimensions in any size.",
+    "p4": "We give your warmest memories a second life as a canvas you will smile at every day ❤️",
+    "ctaLabel": "View Sizes",
+    "previewImageAlt": "Finished canvas mounted on a stretcher frame",
+    "previewCaption": "Ready to hang on your wall"
   },
   "InstagramReels": {
     "eyebrow": "Real Works",
