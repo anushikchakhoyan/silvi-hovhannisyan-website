@@ -97,7 +97,7 @@ export function Feedbacks() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={selectedItem.handle}
+          aria-label={selectedItem.imageAlt ?? t("screenshotAlt")}
           onClick={() => setSelectedItem(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
         >
@@ -105,10 +105,7 @@ export function Feedbacks() {
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-md overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-background)] p-3 shadow-xl"
           >
-            <div className="mb-2.5 flex items-center justify-between px-1">
-              <span className="text-xs font-semibold text-[var(--page-foreground)]">
-                {selectedItem.handle}
-              </span>
+            <div className="mb-2.5 flex items-center justify-end px-1">
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
