@@ -10,25 +10,25 @@ export const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
   {
     id: "reel-1",
     key: "reel1",
-    reelUrl: "/videos/1.mp4",
-    coverImage: "/images/1-cover.jpg",
+    reelUrl: "/assets/videos/1.mp4",
+    coverImage: "/assets/images/1-cover.jpg",
   },
   {
     id: "reel-2",
     key: "reel2",
-    reelUrl: "/videos/2.mp4",
-    coverImage: "/images/2-cover.jpg",
+    reelUrl: "/assets/videos/2.mp4",
+    coverImage: "/assets/images/2-cover.jpg",
   },
   {
     id: "reel-3",
     key: "reel3",
-    reelUrl: "/videos/3.mp4",
-    coverImage: "/images/3-cover.jpg",
+    reelUrl: "/assets/videos/3.mp4",
+    coverImage: "/assets/images/3-cover.jpg",
   },
   {
     id: "reel-4",
     key: "reel4",
-    reelUrl: "/videos/4.mp4",
-    coverImage: "/images/4-cover.jpg",
+    reelUrl: "/assets/videos/4.mp4",
+    coverImage: "/assets/images/4-cover.jpg",
   },
 ] as const;

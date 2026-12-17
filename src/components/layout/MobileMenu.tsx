@@ -1,4 +1,3 @@
-// src/components/layout/MobileMenu.tsx
 "use client";
 
 import { useEffect } from "react";
