@@ -40,10 +40,6 @@ export function Work() {
         {/* Վերնագիր + Instagram պրոֆիլի հղում */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="mb-3 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
-              {t("eyebrow")}
-            </span>
-
             <h2
               id="reels-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--page-foreground)]"

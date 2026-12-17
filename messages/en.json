@@ -1,95 +1,89 @@
 {
   "Metadata": {
     "title": "Canvases",
-    "description": "Canvas printing — accurate and refined, with free packaging and delivery."
+    "description": "Canvas printing—accurate and refined, with free wrapping and delivery."
   },
   "Navigation": {
-    "about": "About Us",
+    "about": "About",
     "canvasSizes": "Canvas Sizes",
-    "feedbacks": "Feedbacks",
+    "feedbacks": "Reviews",
     "contact": "Contact",
     "faq": "FAQ",
-    "backToTop": "Scroll to top",
+    "backToTop": "Back to top",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "drawerTitle": "Navigation",
     "drawerSubtitle": "Choose a section",
-    "aboutHint": "Our studio and printing craft",
-    "canvasSizesHint": "Proportions and dimensions",
-    "feedbacksHint": "Client experiences and 5★ ratings",
-    "contactHint": "Telegram, WhatsApp, Viber and direct contact"
+    "aboutHint": "Our studio and printing craftsmanship",
+    "canvasSizesHint": "Aspect ratios and dimensions",
+    "feedbacksHint": "Customer experiences and 5★ ratings",
+    "contactHint": "Telegram, WhatsApp, Viber, and direct contact"
   },
   "Hero": {
     "title": "Canvases",
-    "imageAlt": "Canvas printing — accurate and refined"
+    "imageAlt": "Canvas printing—accurate and refined"
   },
   "EditorialBanner": {
-    "eyebrow": "family, love & warmth",
-    "titleStart": "When gifting a canvas, you don't just give art, you give",
+    "titleStart": "When you gift a canvas, you aren't just giving a picture, you're giving",
     "titleItalic": "memories",
     "titleEnd": "and emotions.",
-    "description": "Canvases are about family, love, and warmth, and in all our orders that love is most expressive ❤️"
+    "description": "Canvases are about family, love, and warmth—and in every order we make, that love shines brightest ❤️"
   },
   "About": {
     "title": "About Us",
     "p1": "Canvases are crafted within 1–2 days and delivered anywhere in Armenia for FREE (postal delivery).",
     "p2": "Each canvas is stretched onto an internal stretcher frame so you can hang it on the wall right away upon arrival. Gift wrapping makes your order even more special and memorable.",
-    "p3": "P.S. In addition to standard sizes, we craft custom dimensions in any size.",
+    "p3": "P.S. Beyond standard sizes, we craft canvases in any custom dimensions.",
     "p4": "We give your warmest memories a second life as a canvas you will smile at every day ❤️",
     "ctaLabel": "View Sizes",
     "previewImageAlt": "Finished canvas mounted on a stretcher frame",
-    "previewCaption": "Ready to hang on your wall"
+    "previewCaption": "Our work"
   },
   "InstagramReels": {
-    "eyebrow": "Real Works",
-    "titleStart": "Our canvases with",
-    "titleItalic": "emotions",
-    "description": "Watch the printing process, canvas texture, and finished works on our Instagram Reels.",
+    "titleStart": "Real",
+    "titleItalic": "work",
+    "description": "Watch our printing process, canvas texture, and finished pieces in our Instagram Reels.",
     "followButton": "@ktav.armenia",
     "watchLabel": "Watch on Instagram",
     "items": {
       "reel1": {
         "meta": "Birthday Gift",
-        "title": "Hakob prepared a small gift for Mr. Tsarukyan's birthday"
+        "title": "Hakob prepared a special gift for Mr. Tsarukyan's birthday"
       },
       "reel2": {
         "meta": "Custom Sizes",
-        "title": "The largest possible canvas sizes"
+        "title": "Canvases in the largest possible dimensions"
       },
       "reel3": {
-        "meta": "Bloggers",
-        "title": "Bloggers' choice on canvas design and quality"
+        "meta": "Creators",
+        "title": "Creators' choice on canvas styling and print quality"
       },
       "reel4": {
-        "meta": "Packaging & Delivery",
-        "title": "Free packaging and delivery from Gyumri to your home"
+        "meta": "Wrapping & Delivery",
+        "title": "Free wrapping and delivery from Gyumri to your door"
       }
     }
   },
   "CanvasSizes": {
-    "eyebrow": "by scale",
     "titleStart": "Canvas",
     "titleItalic": "sizes",
     "syntheticPriceLabel": "Synthetic",
-    "cottonPriceLabel": "100% cotton"
+    "cottonPriceLabel": "100% Cotton"
   },
   "Feedbacks": {
-    "eyebrow": "12K+ orders",
-    "titleStart": "Client",
+    "titleStart": "Customer",
     "titleItalic": "reviews",
-    "actionLabel": "Start a Chat",
-    "screenshotAlt": "Feedback screenshot from users",
+    "actionLabel": "Start a chat",
+    "screenshotAlt": "Customer feedback screenshot",
     "closeLabel": "Close"
   },
   "Contact": {
-    "eyebrow": "Contact Us",
-    "titleStart": "Let's start",
-    "titleItalic": "chatting",
-    "description": "You can send your photo through any of the listed options so the quality stays intact.",
-    "orderNote": "Once you send it, please specify your chosen canvas size and print type (synthetic / 100% cotton).",
+    "title": "Contact Us",
+    "description": "You can send your photo via any of the options below so the image quality stays intact.",
+    "orderNote": "After sending your photo, please include your chosen canvas size and print material (synthetic / 100% cotton).",
     "addressTitle": "ADDRESS",
     "addressCity": "Gyumri, Armenia",
-    "addressShippingNote": "Free packaging and delivery",
+    "addressShippingNote": "Free wrapping and delivery",
     "mapsLabel": "MAP",
     "contactsTitle": "PHONE",
     "emailTitle": "EMAIL",
@@ -101,48 +95,29 @@
     "copiedLabel": "Copied"
   },
   "FAQ": {
-    "eyebrow": "Frequently Asked Questions",
-    "titleStart": "Clear",
-    "titleItalic": "answers",
-    "titleEnd": "for every step.",
-    "description": "Here we have gathered key answers about canvas types, delivery, quality, and placing an order.",
+    "title": "Frequently Asked Questions",
+    "description": "Here are answers to common questions about canvas materials, delivery, quality, and placing an order.",
     "items": {
       "timeline": {
-        "question": "How many days does it take to make the canvases?",
-        "answer": "Canvases are made within 1-2 days."
+        "question": "How many days does it take to make a canvas?",
+        "answer": "Canvases are made within 1–2 days."
       },
       "included": {
-        "question": "What does the price include?",
-        "answer": "The price includes FREE gift packaging and postal delivery."
+        "question": "What is included in the price?",
+        "answer": "The price includes FREE gift wrapping and postal delivery."
       },
       "shipping": {
-        "question": "What delivery options do you have?",
-        "answer": "In Yerevan we have 2 EXPRESS delivery options: we send to the back of Rossia Mall at any time you choose (cost: 1000 AMD) or deliver to your door / any address you specify (cost: 2000 AMD). Please also note that postal delivery is FREE and will reach you in 2-4 business days."
+        "question": "What delivery options do you offer?",
+        "answer": "In Yerevan, we offer 2 EXPRESS delivery options: drop-off behind Rossia Mall at your preferred time (1,000 AMD) or door-to-door / address delivery (2,000 AMD). Postal delivery is also FREE and arrives in 2–4 business days."
       },
       "finishes": {
         "question": "What is the difference between cotton and synthetic canvases?",
-        "answer": "The price difference is related to the printing equipment used. There is no visible difference on the outside—both print in vibrant colors—however, the synthetic option starts to fade after a few years, while the cotton option does not fade."
+        "answer": "The price difference comes from the printing equipment used. They look similar at first and both print with vivid colors, though synthetic canvas can start to fade over the years while cotton canvas does not fade."
       },
       "payment": {
-        "question": "Could you share the payment terms?",
-        "answer": "Payment is made in advance to confirm and print the order (Ineco Bank, ID Bank, Idram)."
+        "question": "Can you share your payment terms?",
+        "answer": "Payment is made in advance to confirm and print your order (Ineco Bank, ID Bank, Idram)."
       }
     }
-  },
-  "Footer": {
-    "slogan": "Printing that expresses your interior's style",
-    "tagline": "Custom canvas printing — accurate and refined, with free packaging and delivery.",
-    "columns": {
-      "sections": "Sections",
-      "finishes": "Canvases",
-      "studio": "Studio"
-    },
-    "links": {
-      "synthetic": "Synthetic canvas",
-      "cotton": "100% cotton",
-      "freeShipping": "Free delivery"
-    },
-    "copyright": "© {year} Ktav. All rights reserved.",
-    "builtByPrefix": "Design and website by"
   }
 }

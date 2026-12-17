@@ -137,18 +137,11 @@ export function Contact() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Ձախ մաս՝ վերնագիր, նկարագրություն և սոցիալական իկոնկաներ */}
           <div className="lg:col-span-6">
-            <span className="mb-3 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-white/85">
-              {t("eyebrow")}
-            </span>
-
             <h2
               id="contact-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white"
             >
-              {t("titleStart")}{" "}
-              <span className="font-[family-name:var(--font-italic)] text-[clamp(2.55rem,5.4vw,4.2rem)] font-bold text-white">
-                {t("titleItalic")}
-              </span>
+              {t("title")}
             </h2>
 
             <p className="mt-5 max-w-[52ch] font-[family-name:var(--font-sans)] text-sm leading-[1.7] text-white/95 sm:text-[var(--text-body)]">

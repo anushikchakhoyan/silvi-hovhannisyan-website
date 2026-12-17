@@ -11,10 +11,6 @@ export function EditorialBanner() {
       className="w-full bg-[var(--page-background)] py-[var(--banner-padding-y)] px-[var(--page-gutter)]"
     >
       <div className="mx-auto flex max-w-[780px] flex-col items-center text-center">
-        <span className="mb-3 font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
-          {t("eyebrow")}
-        </span>
-
         <h2 className="font-[family-name:var(--font-sans)] text-[clamp(1.75rem,3.8vw,3rem)] font-bold leading-[1.38] tracking-[-0.02em] text-[var(--page-foreground)] sm:leading-[1.22] lg:leading-[1.15]">
           {t("titleStart")}{" "}
           <span className="relative inline-block font-[family-name:var(--font-italic)] text-[clamp(2.25rem,5vw,3.85rem)] font-bold leading-[1.05] text-[var(--page-accent)] sm:leading-[0.98]">

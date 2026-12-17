@@ -88,9 +88,6 @@ export function CanvasSizesCarousel({
         {/* Վերնագիր և էջ առ էջ կառավարման կոճակներ */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span className="mb-2 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-[var(--page-accent)]">
-              {t("eyebrow")}
-            </span>
             <h2
               id="canvas-sizes-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--page-foreground)]"

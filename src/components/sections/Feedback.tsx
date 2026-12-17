@@ -34,10 +34,6 @@ export function Feedbacks() {
       <div className="mx-auto max-w-[var(--container-width)]">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="mb-2 block font-[family-name:var(--font-sans)] text-xs font-semibold tracking-[0.06em] text-[var(--page-muted)] sm:text-sm">
-              {t("eyebrow")}
-            </span>
-
             <h2
               id="feedbacks-heading"
               className="font-[family-name:var(--font-sans)] text-[clamp(1.85rem,3.8vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--page-foreground)]"
