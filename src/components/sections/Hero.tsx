@@ -11,7 +11,7 @@ export function Hero() {
     >
       <div className="relative min-h-[65svh] sm:min-h-[72svh] lg:min-h-[calc(100svh-var(--header-height))] w-full">
         <AppImage
-          src="/assets/images/hero-cover.png"
+          src="/assets/images/hero-cover.PNG"
           alt={t("imageAlt")}
           fill
           priority

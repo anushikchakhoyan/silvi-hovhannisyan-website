@@ -42,15 +42,15 @@ export function About() {
 
         {/* Աջ մաս՝ կտավի նախադիտման (Preview) քարտ */}
         <div className="lg:col-span-6">
-          <figure className="overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4 sm:p-6 shadow-xs">
-            <div className="overflow-hidden rounded-xl bg-[var(--page-accent-soft)]">
+          <figure className="overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4 sm:p-5 shadow-xs">
+            <div className="overflow-hidden rounded-xl border border-[var(--page-border)] bg-[var(--page-background)]">
               <AppImage
-                src="/assets/images/about-cover.png"
+                src="/assets/images/about-cover.jpg"
                 alt={t("previewImageAlt")}
                 width={1200}
                 height={700}
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-auto w-full object-contain"
+                className="h-full max-h-[500px] w-full object-cover object-top"
               />
             </div>
 
