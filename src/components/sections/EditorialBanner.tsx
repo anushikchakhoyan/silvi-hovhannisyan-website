@@ -15,9 +15,9 @@ export function EditorialBanner() {
           {t("eyebrow")}
         </span>
 
-        <h2 className="font-[family-name:var(--font-sans)] text-[clamp(1.75rem,3.8vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--page-foreground)]">
+        <h2 className="font-[family-name:var(--font-sans)] text-[clamp(1.75rem,3.8vw,3rem)] font-bold leading-[1.38] tracking-[-0.02em] text-[var(--page-foreground)] sm:leading-[1.22] lg:leading-[1.15]">
           {t("titleStart")}{" "}
-          <span className="relative inline-block font-[family-name:var(--font-italic)] text-[clamp(2.25rem,5vw,3.85rem)] font-bold leading-[0.95] text-[var(--page-accent)]">
+          <span className="relative inline-block font-[family-name:var(--font-italic)] text-[clamp(2.25rem,5vw,3.85rem)] font-bold leading-[1.05] text-[var(--page-accent)] sm:leading-[0.98]">
             {t("titleItalic")}
             <svg
               aria-hidden="true"
@@ -37,7 +37,7 @@ export function EditorialBanner() {
           {t("titleEnd")}
         </h2>
 
-        <p className="mt-7 max-w-[500px] font-[family-name:var(--font-sans)] text-[clamp(0.9rem,1.25vw,1rem)] leading-[1.65] text-[var(--page-muted)]">
+        <p className="mt-7 max-w-[500px] font-[family-name:var(--font-sans)] text-[clamp(0.9rem,1.25vw,1rem)] leading-[1.8] text-[var(--page-muted)] sm:leading-[1.65]">
           {t("description")}
         </p>
       </div>

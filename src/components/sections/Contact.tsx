@@ -1,50 +1,85 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import {
+  FaEnvelope,
+  FaInstagram,
+  FaPhone,
+  FaTelegram,
+  FaViber,
+  FaWhatsapp,
+} from "react-icons/fa6";
 
-import { CONTACT_DATA } from "@/data/contact";
-import { SocialLinks } from "../ui/SocialLinks";
-
-type CopyKey = "phone" | "email";
+import {
+  CONTACT_DATA,
+  getContactLinks,
+  type SocialChannel,
+} from "@/data/contact";
 
 export function Contact() {
   const t = useTranslations("Contact");
-  const [copiedKey, setCopiedKey] = useState<CopyKey | null>(null);
-  const timeoutRef = useRef<number | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current !== null) {
-        window.clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
+  const links = getContactLinks(CONTACT_DATA);
 
-  const {
-    phone,
-    email,
-  } = CONTACT_DATA;
+  const channels: SocialChannel[] = [
+    ...(links.instagramHref
+      ? [
+          {
+            key: "instagram",
+            label: t("instagramLabel"),
+            href: links.instagramHref,
+            external: true,
+            icon: <FaInstagram className="h-4 w-4" aria-hidden="true" />,
+          },
+        ]
+      : []),
+    ...(links.whatsappHref
+      ? [
+          {
+            key: "whatsapp",
+            label: t("whatsappLabel"),
+            href: links.whatsappHref,
+            external: true,
+            icon: <FaWhatsapp className="h-4 w-4" aria-hidden="true" />,
+          },
+        ]
+      : []),
+    ...(links.viberHref
+      ? [
+          {
+            key: "viber",
+            label: t("viberLabel"),
+            href: links.viberHref,
+            external: true,
+            icon: <FaViber className="h-4 w-4" aria-hidden="true" />,
+          },
+        ]
+      : []),
+    ...(links.telegramHref
+      ? [
+          {
+            key: "telegram",
+            label: t("telegramLabel"),
+            href: links.telegramHref,
+            external: true,
+            icon: <FaTelegram className="h-4 w-4" aria-hidden="true" />,
+          },
+        ]
+      : []),
+  ];
 
-  const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#";
-
-  const handleCopy = async (key: CopyKey, value?: string) => {
-    if (!value || !navigator?.clipboard) return;
-
+  const handleCopy = async (key: string, value?: string) => {
+    if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
       setCopiedKey(key);
-
-      if (timeoutRef.current !== null) {
-        window.clearTimeout(timeoutRef.current);
-      }
-
-      timeoutRef.current = window.setTimeout(() => {
+      setTimeout(() => {
         setCopiedKey((prev) => (prev === key ? null : prev));
-        timeoutRef.current = null;
-      }, 1600);
+      }, 1800);
     } catch {
-      setCopiedKey(null);
+      // Ignore clipboard errors in restricted environments
     }
   };
 
@@ -52,104 +87,94 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="w-full bg-[var(--page-background)] py-[var(--section-padding-y)] px-[var(--page-gutter)]"
+      className="w-full border-t border-[var(--page-border)] bg-[var(--page-background)] py-[var(--section-padding-y)] px-[var(--page-gutter)]"
     >
-      <div className="mx-auto max-w-[var(--container-width)] rounded-3xl bg-[var(--page-accent)] px-6 py-10 text-white shadow-sm sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-14">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Ձախ մաս՝ վերնագիր, նկարագրություն և սոցիալական իկոնկաներ */}
-          <div className="lg:col-span-6">
-            <span className="mb-3 block font-[family-name:var(--font-sans)] text-[var(--text-nav)] font-semibold tracking-[0.2em] uppercase text-white/85">
-              {t("eyebrow")}
+      <div className="mx-auto max-w-[var(--container-width)] space-y-8">
+        <div>
+          <span className="mb-2 block font-[family-name:var(--font-sans)] text-xs font-semibold tracking-[0.16em] uppercase text-[var(--page-accent)]">
+            {t("eyebrow")}
+          </span>
+
+          <h2
+            id="contact-heading"
+            className="font-[family-name:var(--font-sans)] text-[clamp(1.85rem,3.8vw,2.75rem)] font-bold leading-[1.15] text-[var(--page-foreground)]"
+          >
+            {t("titleStart")}{" "}
+            <span className="font-[family-name:var(--font-italic)] text-[var(--page-accent)]">
+              {t("titleItalic")}
             </span>
+          </h2>
 
-            <h2
-              id="contact-heading"
-              className="font-[family-name:var(--font-sans)] text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white"
+          <p className="mt-3 max-w-[56ch] text-sm leading-[1.7] text-[var(--page-muted)]">
+            {t("description")}
+          </p>
+
+          <p className="mt-2 max-w-[56ch] text-xs leading-[1.6] text-[var(--page-muted)]">
+            {t("orderNote")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {CONTACT_DATA.phone && links.phoneHref && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4">
+              <a
+                href={links.phoneHref}
+                className="flex items-center gap-3 text-sm font-semibold text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)]"
+              >
+                <FaPhone
+                  className="h-4 w-4 shrink-0 text-[var(--page-accent)]"
+                  aria-hidden="true"
+                />
+                <span>{CONTACT_DATA.phone}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => handleCopy("phone", CONTACT_DATA.phone)}
+                className="shrink-0 cursor-pointer rounded-lg border border-[var(--page-border)] bg-[var(--page-background)] px-3 py-1.5 text-xs font-semibold text-[var(--page-foreground)] transition-colors hover:border-[var(--page-accent)]"
+              >
+                {copiedKey === "phone" ? t("copiedLabel") : t("copyLabel")}
+              </button>
+            </div>
+          )}
+
+          {CONTACT_DATA.email && links.emailHref && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] p-4">
+              <a
+                href={links.emailHref}
+                className="flex items-center gap-3 text-sm font-semibold text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)]"
+              >
+                <FaEnvelope
+                  className="h-4 w-4 shrink-0 text-[var(--page-accent)]"
+                  aria-hidden="true"
+                />
+                <span className="break-all">{CONTACT_DATA.email}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => handleCopy("email", CONTACT_DATA.email)}
+                className="shrink-0 cursor-pointer rounded-lg border border-[var(--page-border)] bg-[var(--page-background)] px-3 py-1.5 text-xs font-semibold text-[var(--page-foreground)] transition-colors hover:border-[var(--page-accent)]"
+              >
+                {copiedKey === "email" ? t("copiedLabel") : t("copyLabel")}
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-3">
+          {channels.map((channel) => (
+            <a
+              key={channel.key}
+              href={channel.href}
+              target={channel.external ? "_blank" : undefined}
+              rel={channel.external ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--page-border)] bg-[var(--page-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--page-foreground)] transition-colors hover:border-[var(--page-accent)] hover:text-[var(--page-accent)] sm:text-sm"
             >
-              {t("titleStart")}{" "}
-              <span className="font-[family-name:var(--font-italic)] text-[clamp(2.55rem,5.4vw,4.2rem)] font-bold text-white">
-                {t("titleItalic")}
-              </span>
-            </h2>
-
-            <p className="mt-5 max-w-[52ch] font-[family-name:var(--font-sans)] text-sm leading-[1.7] text-white/95 sm:text-[var(--text-body)]">
-              {t("description")}
-            </p>
-            <p className="mt-2.5 max-w-[52ch] font-[family-name:var(--font-sans)] text-xs leading-[1.6] text-white/85 sm:text-sm">
-              {t("orderNote")}
-            </p>
-
-            <div className="mt-7 flex items-center gap-3">
-              <SocialLinks variant="circle" showTooltips className="justify-center" />
-            </div>
-          </div>
-
-          {/* Աջ մաս՝ կոմպակտ ՀԱՍՑԵ / ԿՈՆՏԱԿՏՆԵՐ / ԷԼ․ ՓՈՍՏ */}
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-white/25 bg-[var(--page-background)] p-5 text-[var(--page-foreground)] shadow-xs sm:p-7">
-              <div>
-                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
-                  {t("addressTitle")}
-                </p>
-                <p className="mt-2 font-[family-name:var(--font-sans)] text-sm font-semibold text-[var(--page-foreground)] sm:text-base">
-                  {t("addressCity")}
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-sans)] text-xs text-[var(--page-muted)] sm:text-sm">
-                  {t("addressShippingNote")}
-                </p>
-              </div>
-
-              <hr className="my-5 border-[var(--page-border)]" />
-
-              <div>
-                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
-                  {t("contactsTitle")}
-                </p>
-
-                <div className="mt-2.5 flex items-baseline justify-between gap-3">
-                  <a
-                    href={telHref}
-                    className="font-[family-name:var(--font-sans)] text-base font-bold tracking-[-0.01em] text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)] sm:text-lg"
-                  >
-                    {phone}
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("phone", phone)}
-                    className="text-[11px] font-semibold text-[var(--page-accent)] transition-opacity hover:opacity-75"
-                  >
-                    {copiedKey === "phone" ? t("copiedLabel") : t("copyLabel")}
-                  </button>
-                </div>
-              </div>
-
-              <hr className="my-5 border-[var(--page-border)]" />
-
-              <div>
-                <p className="font-[family-name:var(--font-sans)] text-xs font-bold tracking-[0.22em] uppercase text-[var(--page-accent)]">
-                  {t("emailTitle")}
-                </p>
-
-                <div className="mt-2 flex items-baseline justify-between gap-3">
-                  <a
-                    href={`mailto:${email}`}
-                    className="break-all font-[family-name:var(--font-sans)] text-sm font-bold text-[var(--page-foreground)] transition-colors hover:text-[var(--page-accent)] sm:text-base"
-                  >
-                    {email}
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("email", email)}
-                    className="shrink-0 text-[11px] font-semibold text-[var(--page-accent)] transition-opacity hover:opacity-75"
-                  >
-                    {copiedKey === "email" ? t("copiedLabel") : t("copyLabel")}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+              {channel.icon}
+              <span>{channel.label}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
