@@ -5,7 +5,7 @@ import { SocialLinks } from "../ui/SocialLinks";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const PERSONAL_SITE = {
-  name: "anunderline",
+  name: "Anush Chakhoyan",
   href: "https://anushui.dev/hy/project-request",
 } as const;
 

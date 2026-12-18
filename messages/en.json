@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Canvases",
-    "description": "Canvas printing—accurate and refined, with free wrapping and delivery."
+    "title": "Ktavner",
+    "description": "Canvas printing—precise and beautiful, with free packaging and delivery."
   },
   "Navigation": {
-    "about": "About",
+    "about": "About Us",
     "canvasSizes": "Canvas Sizes",
     "feedbacks": "Reviews",
     "contact": "Contact",
@@ -15,52 +15,52 @@
     "drawerTitle": "Navigation",
     "drawerSubtitle": "Choose a section",
     "aboutHint": "Our studio and printing craftsmanship",
-    "canvasSizesHint": "Aspect ratios and dimensions",
+    "canvasSizesHint": "Proportions and dimensions",
     "feedbacksHint": "Customer experiences and 5★ ratings",
     "contactHint": "Telegram, WhatsApp, Viber, and direct contact"
   },
   "Hero": {
-    "title": "Canvases",
-    "imageAlt": "Canvas printing—accurate and refined"
+    "title": "Ktavner",
+    "imageAlt": "Canvas printing—precise and beautiful"
   },
   "EditorialBanner": {
-    "titleStart": "When you gift a canvas, you aren't just giving a picture, you're giving",
+    "titleStart": "When you gift a canvas, you're not just giving a photo, but",
     "titleItalic": "memories",
     "titleEnd": "and emotions.",
-    "description": "Canvases are about family, love, and warmth—and in every order we make, that love shines brightest ❤️"
+    "description": "Canvases are all about family, love, and warmth—and that love shines through most brightly in every order we make ❤️"
   },
   "About": {
     "title": "About Us",
     "p1": "Canvases are crafted within 1–2 days and delivered anywhere in Armenia for FREE (postal delivery).",
-    "p2": "Each canvas is stretched onto an internal stretcher frame so you can hang it on the wall right away upon arrival. Gift wrapping makes your order even more special and memorable.",
-    "p3": "P.S. Beyond standard sizes, we craft canvases in any custom dimensions.",
-    "p4": "We give your warmest memories a second life as a canvas you will smile at every day ❤️",
-    "ctaLabel": "View Sizes",
-    "previewImageAlt": "Finished canvas mounted on a stretcher frame",
-    "previewCaption": "Our work"
+    "p2": "Each canvas is stretched onto an inner wooden frame so you can hang it on your wall as soon as you receive it. And our gift packaging makes your order even more beautiful and memorable.",
+    "p3": "P.S. In addition to standard sizes, we can craft canvases in any custom size.",
+    "p4": "We give your warmest memories a second life on canvas—something you'll look at with a smile every day ❤️",
+    "ctaLabel": "View sizes",
+    "previewImageAlt": "Finished canvas print stretched on a wooden frame",
+    "previewCaption": "From our finished works"
   },
   "InstagramReels": {
     "titleStart": "Real",
-    "titleItalic": "work",
-    "description": "Watch our printing process, canvas texture, and finished pieces in our Instagram Reels.",
+    "titleItalic": "works",
+    "description": "Watch the printing process, canvas texture, and finished pieces in our Instagram Reels.",
     "followButton": "@ktav.armenia",
     "watchLabel": "Watch on Instagram",
     "items": {
       "reel1": {
         "meta": "Birthday Gift",
-        "title": "Hakob prepared a special gift for Mr. Tsarukyan's birthday"
+        "title": "Hakob prepared a small gift for Mr. Tsarukyan's birthday"
       },
       "reel2": {
         "meta": "Custom Sizes",
-        "title": "Canvases in the largest possible dimensions"
+        "title": "The largest possible custom canvas sizes"
       },
       "reel3": {
-        "meta": "Creators",
-        "title": "Creators' choice on canvas styling and print quality"
+        "meta": "Bloggers",
+        "title": "Bloggers' choice: canvas design and print quality"
       },
       "reel4": {
-        "meta": "Wrapping & Delivery",
-        "title": "Free wrapping and delivery from Gyumri to your door"
+        "meta": "Packaging & Delivery",
+        "title": "Free packaging and delivery from Gyumri straight to your door"
       }
     }
   },
@@ -73,18 +73,18 @@
   "Feedbacks": {
     "titleStart": "Customer",
     "titleItalic": "reviews",
-    "actionLabel": "Start a chat",
-    "screenshotAlt": "Customer feedback screenshot",
+    "actionLabel": "Start a conversation",
+    "screenshotAlt": "Customer review screenshot",
     "closeLabel": "Close"
   },
   "Contact": {
     "title": "Contact Us",
-    "description": "You can send your photo via any of the options below so the image quality stays intact.",
-    "orderNote": "After sending your photo, please include your chosen canvas size and print material (synthetic / 100% cotton).",
+    "description": "You can send your photo through any of the options below to preserve its original quality.",
+    "orderNote": "After sending, please specify your chosen canvas size and print finish (synthetic / 100% cotton).",
     "addressTitle": "ADDRESS",
     "addressCity": "Gyumri, Armenia",
-    "addressShippingNote": "Free wrapping and delivery",
-    "mapsLabel": "MAP",
+    "addressShippingNote": "Free packaging and delivery",
+    "mapsLabel": "MAPS",
     "contactsTitle": "PHONE",
     "emailTitle": "EMAIL",
     "instagramLabel": "Instagram",
@@ -96,28 +96,44 @@
   },
   "FAQ": {
     "title": "Frequently Asked Questions",
-    "description": "Here are answers to common questions about canvas materials, delivery, quality, and placing an order.",
+    "description": "Here we've gathered the most common questions about canvas types, delivery, quality, and placing an order.",
     "items": {
       "timeline": {
         "question": "How many days does it take to make a canvas?",
-        "answer": "Canvases are made within 1–2 days."
+        "answer": "Canvases are prepared within 1–2 days."
       },
       "included": {
         "question": "What is included in the price?",
-        "answer": "The price includes FREE gift wrapping and postal delivery."
+        "answer": "The price includes FREE gift packaging and postal delivery."
       },
       "shipping": {
         "question": "What delivery options do you offer?",
-        "answer": "In Yerevan, we offer 2 EXPRESS delivery options: drop-off behind Rossia Mall at your preferred time (1,000 AMD) or door-to-door / address delivery (2,000 AMD). Postal delivery is also FREE and arrives in 2–4 business days."
+        "answer": "In Yerevan, we offer 2 FAST delivery options: pickup behind Rossia Mall at any time you prefer (1,000 AMD) or direct delivery to your home/chosen address (2,000 AMD). Please note that postal delivery is FREE and arrives within 2–4 business days."
       },
       "finishes": {
-        "question": "What is the difference between cotton and synthetic canvases?",
-        "answer": "The price difference comes from the printing equipment used. They look similar at first and both print with vivid colors, though synthetic canvas can start to fade over the years while cotton canvas does not fade."
+        "question": "What is the difference between cotton and synthetic canvas?",
+        "answer": "The price difference comes down to the printing equipment used. Visually, there is no noticeable difference—both are printed in vibrant colors. However, synthetic canvas begins to fade after several years, while 100% cotton does not fade."
       },
       "payment": {
-        "question": "Can you share your payment terms?",
+        "question": "What are your payment terms?",
         "answer": "Payment is made in advance to confirm and print your order (Ineco Bank, ID Bank, Idram)."
       }
     }
+  },
+  "Footer": {
+    "slogan": "Prints that reflect your interior style",
+    "tagline": "Custom canvas printing—precise and beautiful, with free packaging and delivery.",
+    "columns": {
+      "sections": "Sections",
+      "finishes": "Canvases",
+      "studio": "Studio"
+    },
+    "links": {
+      "synthetic": "Synthetic canvas",
+      "cotton": "100% cotton",
+      "freeShipping": "Free delivery"
+    },
+    "copyright": "© {year} Ktav. All rights reserved.",
+    "builtByPrefix": "Designed and built by"
   }
 }
