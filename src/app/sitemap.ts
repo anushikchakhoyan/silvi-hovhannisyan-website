@@ -1,16 +1,11 @@
-
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://anushikchakhoyan.github.io"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ktavner.am"
 ).replace(/\/$/, "");
 
-const BASE_PATH = (
-  process.env.NEXT_PUBLIC_BASE_PATH ??
-  "/silvi-hovhannisyan-website"
-).replace(/\/$/, "");
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 
 const SITE_BASE_URL = `${SITE_URL}${BASE_PATH}`;
 
